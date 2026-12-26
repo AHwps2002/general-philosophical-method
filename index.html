@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一般哲学方法</title>
+<meta name="description" content="《一般哲学方法》交互式网页版：一般理解方法、一般怀疑方法、一般批判方法、一般实践方法。含目录搜索、阅读进度、习题打卡与深色模式。">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:title" content="一般哲学方法">
+<meta property="og:description" content="《一般哲学方法》交互式网页版">
+<meta property="og:type" content="book">
+<style>
+
+:root{
+  --paper:#f6f3ec;
+  --card:#fffdf8;
+  --ink:#0f172a;
+  --navy:#0b2545;
+  --blue:#0f4c81;
+  --accent:#b45309;
+  --accent-bg:#fff7ed;
+  --accent-border:#f3d9b1;
+  --muted:#6b7280;
+  --border:#e5ded2;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+html.dark{
+  --paper:#0b1220;
+  --card:#111827;
+  --ink:#e5e7eb;
+  --navy:#f8fafc;
+  --blue:#93c5fd;
+  --accent:#fbbf24;
+  --accent-bg:#1c1917;
+  --accent-border:#78350f;
+  --muted:#94a3b8;
+  --border:#263244;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue)}
+.read-progress{
+  position:fixed;
+  top:0;left:0;
+  height:4px;
+  width:0;
+  z-index:200;
+  background:linear-gradient(90deg,#38bdf8,#818cf8,#fbbf24);
+  box-shadow:0 0 12px rgba(56,189,248,.5);
+}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:300;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:72px 24px 64px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(251,191,36,.15), transparent 32%),
+    radial-gradient(circle at 84% 72%, rgba(56,189,248,.18), transparent 38%),
+    linear-gradient(135deg,#060b18 0%,#0b2545 58%,#102f55 100%);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;top:-120px;
+  width:380px;height:380px;
+  border:1px solid rgba(251,191,36,.18);
+  border-radius:50%;
+  box-shadow:0 0 0 38px rgba(251,191,36,.04),0 0 0 76px rgba(251,191,36,.025);
+  pointer-events:none;
+}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{margin:0 0 14px;color:#fcd34d;font-family:var(--sans);font-size:.76rem;font-weight:800;letter-spacing:.18em}
+.hero h1{margin:0 0 14px;font-family:var(--sans);font-size:clamp(2.2rem,5vw,4rem);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.subtitle{margin:0 0 12px;max-width:760px;color:#e0ecff;font-size:clamp(1.05rem,2vw,1.35rem)}
+.meta{margin:0 0 26px;color:#a9bed8;font-family:var(--sans);font-size:.93rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 20px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  color:#fff;text-decoration:none;font-family:var(--sans);font-size:.93rem;font-weight:700;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  cursor:pointer;background:transparent;
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.btn.primary{background:#38bdf8;border-color:#38bdf8;color:#06213a}
+.btn.primary:hover{background:#7dd3fc}
+.layout{
+  max-width:1320px;margin:0 auto;
+  padding:32px 24px 72px;
+  display:grid;grid-template-columns:300px minmax(0,1fr);
+  gap:32px;align-items:start;
+}
+.sidebar{
+  position:sticky;top:20px;
+  max-height:calc(100vh - 40px);
+  overflow:auto;
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.sidebar-title{font-family:var(--sans);font-weight:800;color:var(--navy);font-size:1.05rem}
+.sidebar-count{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.search{width:100%;padding:10px 12px;margin:0 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.9rem;outline:none}
+.search:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.16)}
+.progress-box{padding:12px;margin:0 0 14px;border:1px solid var(--border);border-radius:12px;background:var(--paper)}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.progress-track{height:8px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width .25s ease}
+.link-button{margin-top:9px;padding:0;border:0;background:none;color:var(--muted);font-family:var(--sans);font-size:.78rem;text-decoration:underline;cursor:pointer}
+.link-button:hover{color:var(--accent)}
+.toc a{display:block;padding:6px 8px;margin:1px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:.9rem;line-height:1.45}
+.toc a:hover{background:rgba(96,165,250,.10);color:var(--blue)}
+.toc a.active{background:rgba(96,165,250,.16);color:var(--blue);font-weight:800}
+.toc .nav-part{font-weight:800;color:var(--navy);margin-top:7px}
+.toc .nav-section{padding-left:18px;font-size:.86rem}
+.toc .nav-sub{padding-left:32px;font-size:.82rem;color:var(--muted)}
+.content{min-width:0}
+.part{
+  max-width:100%;min-width:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:36px 42px;
+  margin-bottom:28px;
+  box-shadow:0 10px 30px rgba(15,23,42,.04);
+}
+.part-kicker{font-family:var(--sans);font-size:.76rem;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0 0 8px}
+.part h2{
+  margin:0 0 10px;padding-bottom:14px;
+  font-family:var(--sans);font-size:2rem;line-height:1.3;color:var(--navy);
+  border-bottom:3px solid #c58a36;
+}
+h3{margin:34px 0 10px;font-family:var(--sans);font-size:1.38rem;line-height:1.4;color:var(--blue)}
+h4{margin:26px 0 8px;padding-left:12px;border-left:3px solid var(--accent);font-family:var(--sans);font-size:1.1rem;line-height:1.45;color:var(--navy)}
+.h-num{display:inline-block;min-width:2.2em;margin-right:6px;color:var(--accent);font-size:.86em;font-weight:800}
+.heading-link{
+  margin-left:8px;font-family:var(--sans);font-size:.62em;font-weight:600;
+  color:var(--muted);text-decoration:none;opacity:0;transition:opacity .15s ease;
+}
+h2:hover .heading-link,h3:hover .heading-link,h4:hover .heading-link{opacity:1}
+p{margin:0 0 15px;text-indent:2em}
+ul,ol{margin:0 0 16px 1.35em;padding-left:1.15em}
+li{margin:5px 0}
+strong{color:var(--navy)}
+.exercises{
+  margin:20px 0 28px;
+  padding:16px 18px 10px;
+  border:1px solid var(--accent-border);
+  border-radius:14px;
+  background:var(--accent-bg);
+}
+.exercise-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 0 6px;padding-bottom:8px;
+  border-bottom:1px dashed var(--accent-border);
+  color:var(--accent);font-family:var(--sans);font-weight:800;font-size:.95rem;
+}
+.ex-count{font-size:.78rem;font-weight:600;color:var(--muted)}
+.exercise{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:0;padding:7px 0;cursor:pointer;text-indent:0;
+  border-bottom:1px solid rgba(180,83,9,.08);
+}
+.exercise:last-child{border-bottom:0}
+.exercise input[type=checkbox]{width:18px;height:18px;margin:5px 0 0;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+.ex-num{flex:0 0 auto;min-width:1.4em;font-family:var(--sans);font-weight:800;color:var(--accent);font-size:.88rem;line-height:1.7}
+.ex-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.exercise input:checked ~ .ex-text{color:var(--muted);opacity:.72}
+.page-footer{margin-top:12px;padding:22px 8px;color:var(--muted);font-family:var(--sans);font-size:.84rem;text-align:center}
+.page-footer a{color:var(--blue);text-decoration:none;font-weight:700}
+.toc-toggle,.back-top{
+  position:fixed;z-index:80;
+  border:0;border-radius:999px;
+  color:#fff;font-family:var(--sans);font-size:.86rem;font-weight:700;
+  box-shadow:0 10px 24px rgba(11,37,69,.28);
+  cursor:pointer;
+}
+.toc-toggle{display:none;right:18px;bottom:18px;padding:12px 16px;background:#0b2545}
+.back-top{left:18px;bottom:18px;width:42px;height:42px;padding:0;background:#0b2545;font-size:1.15rem;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-2px)}
+.sidebar-backdrop{display:none}
+@media (max-width:980px){
+  .layout{display:block;padding:20px 16px 84px}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;
+    width:min(340px,88vw);max-height:none;
+    border-radius:0 18px 18px 0;z-index:90;
+    transform:translateX(-105%);transition:transform .25s ease;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-backdrop{
+    display:block;position:fixed;inset:0;z-index:85;
+    background:rgba(2,6,23,.45);opacity:0;pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .sidebar-backdrop.show{opacity:1;pointer-events:auto}
+  .toc-toggle{display:block}
+  .part{padding:26px 20px;border-radius:16px}
+  .part h2{font-size:1.6rem}
+}
+@media (max-width:640px){
+  .hero{padding:48px 18px 42px}
+  .subtitle{font-size:1.05rem}
+  p{text-indent:1.6em}
+}
+@media print{
+  .sidebar,.toc-toggle,.back-top,.sidebar-backdrop,.hero .actions,.page-footer{display:none!important}
+  .read-progress{display:none!important}
+  .layout{display:block;padding:0}
+  .part{box-shadow:none;border:0;padding:0;margin:0 0 24px}
+  body{background:#fff}
+  .hero{background:#fff;color:#000;padding:24px 0}
+  .hero .subtitle,.hero .meta{color:#333}
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+</head>
+<body id="top">
+<div class="read-progress" id="readProgress"></div>
+<a class="skip-link" href="#content">跳到正文</a>
+<header class="hero">
+<div class="hero-inner">
+<p class="eyebrow">GENERAL PHILOSOPHICAL METHOD · INTERACTIVE EDITION</p>
+<h1>一般哲学方法</h1>
+<p class="subtitle">理解 · 怀疑 · 批判 · 实践</p>
+<p class="meta">4 个部分 · 18 节 · 53 个小节 · 159 道习题</p>
+<div class="actions">
+<a class="btn primary" href="#part-0">开始阅读</a>
+<a class="btn" href="general-philosophical-method.pdf" download>下载 PDF</a>
+<a class="btn" href="general-philosophical-method.docx" download>下载 Word</a>
+<button class="btn" id="themeToggle" type="button">🌙 深色模式</button>
+</div>
+</div>
+</header>
+<button class="toc-toggle" id="tocToggle" aria-label="打开目录">☰ 目录</button>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-head"><span class="sidebar-title">目录</span><span class="sidebar-count">76 个条目</span></div>
+<input class="search" id="tocSearch" type="search" placeholder="搜索章节或小节…" aria-label="搜索目录">
+<div class="progress-box"><div class="progress-row"><span>习题进度</span><span id="exProgressText">0 / 159</span></div><div class="progress-track"><div class="progress-fill" id="exProgressBar"></div></div><button class="link-button" id="resetProgress" type="button">重置进度</button></div>
+<nav class="toc" id="toc" aria-label="目录">
+<a class="nav-part" href="#part-0" data-title="序言">序言</a>
+<a class="nav-part" href="#part-1" data-title="一般理解方法">一般理解方法</a>
+<a class="nav-section" href="#sec-0" data-title="1 句子与词汇">1 句子与词汇</a>
+<a class="nav-sub" href="#sub-0" data-title="1.1 一般句法与构词">1.1 一般句法与构词</a>
+<a class="nav-sub" href="#sub-1" data-title="1.2 词汇作为一种指示主体与对象关系的符号">1.2 词汇作为一种指示主体与对象关系的符号</a>
+<a class="nav-sub" href="#sub-2" data-title="1.3 句子作为一种关联对象的函数">1.3 句子作为一种关联对象的函数</a>
+<a class="nav-section" href="#sec-1" data-title="2 语句与行为">2 语句与行为</a>
+<a class="nav-sub" href="#sub-3" data-title="2.1 描述行为的语句">2.1 描述行为的语句</a>
+<a class="nav-sub" href="#sub-4" data-title="2.2 作为行为内容的语句">2.2 作为行为内容的语句</a>
+<a class="nav-section" href="#sec-2" data-title="3 词汇与意义">3 词汇与意义</a>
+<a class="nav-sub" href="#sub-5" data-title="3.1 简单词汇">3.1 简单词汇</a>
+<a class="nav-sub" href="#sub-6" data-title="3.2 引导词汇的词汇">3.2 引导词汇的词汇</a>
+<a class="nav-sub" href="#sub-7" data-title="3.3 引导句子的词汇">3.3 引导句子的词汇</a>
+<a class="nav-section" href="#sec-3" data-title="4 感官与现象">4 感官与现象</a>
+<a class="nav-sub" href="#sub-8" data-title="4.1 感性表象及其时序性">4.1 感性表象及其时序性</a>
+<a class="nav-sub" href="#sub-9" data-title="4.2 统摄感性表象的法则">4.2 统摄感性表象的法则</a>
+<a class="nav-sub" href="#sub-10" data-title="4.3 现象作为囿于法则的表象">4.3 现象作为囿于法则的表象</a>
+<a class="nav-section" href="#sec-4" data-title="5 理智与概念">5 理智与概念</a>
+<a class="nav-sub" href="#sub-11" data-title="5.1 非感性表象及其时间性疑难">5.1 非感性表象及其时间性疑难</a>
+<a class="nav-sub" href="#sub-12" data-title="5.2 概念作为非感性表象的一种可能基底">5.2 概念作为非感性表象的一种可能基底</a>
+<a class="nav-sub" href="#sub-13" data-title="5.3 理智作为一种根据概念进行理解的能力">5.3 理智作为一种根据概念进行理解的能力</a>
+<a class="nav-section" href="#sec-5" data-title="6 意志与法则">6 意志与法则</a>
+<a class="nav-sub" href="#sub-14" data-title="6.1 命令语句作为法则的表象">6.1 命令语句作为法则的表象</a>
+<a class="nav-sub" href="#sub-15" data-title="6.2 命令的客体与主体">6.2 命令的客体与主体</a>
+<a class="nav-sub" href="#sub-16" data-title="6.3 意志作为命令的基础">6.3 意志作为命令的基础</a>
+<a class="nav-part" href="#part-2" data-title="一般怀疑方法">一般怀疑方法</a>
+<a class="nav-section" href="#sec-6" data-title="1 命题与论证">1 命题与论证</a>
+<a class="nav-sub" href="#sub-17" data-title="1.1 陈述句作为命题的基本形式">1.1 陈述句作为命题的基本形式</a>
+<a class="nav-sub" href="#sub-18" data-title="1.2 非陈述句的命题化">1.2 非陈述句的命题化</a>
+<a class="nav-sub" href="#sub-19" data-title="1.3 论证作为囿于法则的命题序列">1.3 论证作为囿于法则的命题序列</a>
+<a class="nav-section" href="#sec-7" data-title="2 追问论证的有效性根据">2 追问论证的有效性根据</a>
+<a class="nav-sub" href="#sub-20" data-title="2.1 论证涉及的概念">2.1 论证涉及的概念</a>
+<a class="nav-sub" href="#sub-21" data-title="2.2 论证依赖的法则">2.2 论证依赖的法则</a>
+<a class="nav-sub" href="#sub-22" data-title="2.3 相关法则的根据">2.3 相关法则的根据</a>
+<a class="nav-section" href="#sec-8" data-title="3 追问论据的可靠性根据">3 追问论据的可靠性根据</a>
+<a class="nav-sub" href="#sub-23" data-title="3.1 论据涉及的对象">3.1 论据涉及的对象</a>
+<a class="nav-sub" href="#sub-24" data-title="3.2 论据作为关于对象的理解">3.2 论据作为关于对象的理解</a>
+<a class="nav-sub" href="#sub-25" data-title="3.3 相关对象的真实性">3.3 相关对象的真实性</a>
+<a class="nav-section" href="#sec-9" data-title="4 追问论题的意义根据">4 追问论题的意义根据</a>
+<a class="nav-sub" href="#sub-26" data-title="4.1 论题作为论证的目的">4.1 论题作为论证的目的</a>
+<a class="nav-sub" href="#sub-27" data-title="4.2 与目的相悖的论证">4.2 与目的相悖的论证</a>
+<a class="nav-sub" href="#sub-28" data-title="4.3 与反题相容的论证">4.3 与反题相容的论证</a>
+<a class="nav-part" href="#part-3" data-title="一般批判方法">一般批判方法</a>
+<a class="nav-section" href="#sec-10" data-title="1 批判与判断">1 批判与判断</a>
+<a class="nav-sub" href="#sub-29" data-title="1.1 批判作为对根据的审查">1.1 批判作为对根据的审查</a>
+<a class="nav-sub" href="#sub-30" data-title="1.2 批判的对象与界限">1.2 批判的对象与界限</a>
+<a class="nav-sub" href="#sub-31" data-title="1.3 批判与怀疑的区别">1.3 批判与怀疑的区别</a>
+<a class="nav-section" href="#sec-11" data-title="2 追问批判的根据">2 追问批判的根据</a>
+<a class="nav-sub" href="#sub-32" data-title="2.1 批判所依赖的前提">2.1 批判所依赖的前提</a>
+<a class="nav-sub" href="#sub-33" data-title="2.2 批判的自我指涉">2.2 批判的自我指涉</a>
+<a class="nav-sub" href="#sub-34" data-title="2.3 批判的循环与超越">2.3 批判的循环与超越</a>
+<a class="nav-section" href="#sec-12" data-title="3 追问批判的标准">3 追问批判的标准</a>
+<a class="nav-sub" href="#sub-35" data-title="3.1 一致性标准">3.1 一致性标准</a>
+<a class="nav-sub" href="#sub-36" data-title="3.2 完备性标准">3.2 完备性标准</a>
+<a class="nav-sub" href="#sub-37" data-title="3.3 有效性标准">3.3 有效性标准</a>
+<a class="nav-section" href="#sec-13" data-title="4 批判的限度与转向">4 批判的限度与转向</a>
+<a class="nav-sub" href="#sub-38" data-title="4.1 不可批判者">4.1 不可批判者</a>
+<a class="nav-sub" href="#sub-39" data-title="4.2 批判的历史性">4.2 批判的历史性</a>
+<a class="nav-sub" href="#sub-40" data-title="4.3 从批判到实践">4.3 从批判到实践</a>
+<a class="nav-part" href="#part-4" data-title="一般实践方法">一般实践方法</a>
+<a class="nav-section" href="#sec-14" data-title="1 实践与目的">1 实践与目的</a>
+<a class="nav-sub" href="#sub-41" data-title="1.1 实践作为意志的实现">1.1 实践作为意志的实现</a>
+<a class="nav-sub" href="#sub-42" data-title="1.2 目的的表象">1.2 目的的表象</a>
+<a class="nav-sub" href="#sub-43" data-title="1.3 手段与目的">1.3 手段与目的</a>
+<a class="nav-section" href="#sec-15" data-title="2 实践的主体与客体">2 实践的主体与客体</a>
+<a class="nav-sub" href="#sub-44" data-title="2.1 实践的主体">2.1 实践的主体</a>
+<a class="nav-sub" href="#sub-45" data-title="2.2 实践的客体">2.2 实践的客体</a>
+<a class="nav-sub" href="#sub-46" data-title="2.3 主体间性">2.3 主体间性</a>
+<a class="nav-section" href="#sec-16" data-title="3 实践的法则与自由">3 实践的法则与自由</a>
+<a class="nav-sub" href="#sub-47" data-title="3.1 实践法则">3.1 实践法则</a>
+<a class="nav-sub" href="#sub-48" data-title="3.2 自由与必然">3.2 自由与必然</a>
+<a class="nav-sub" href="#sub-49" data-title="3.3 责任">3.3 责任</a>
+<a class="nav-section" href="#sec-17" data-title="4 实践的有效性与历史性">4 实践的有效性与历史性</a>
+<a class="nav-sub" href="#sub-50" data-title="4.1 实践的效果">4.1 实践的效果</a>
+<a class="nav-sub" href="#sub-51" data-title="4.2 实践作为检验">4.2 实践作为检验</a>
+<a class="nav-sub" href="#sub-52" data-title="4.3 实践的自我更新">4.3 实践的自我更新</a>
+</nav>
+</aside>
+<main class="content" id="content">
+<article>
+<section class="part">
+<div class="part-kicker">PREFACE</div>
+<h2 id="part-0">序言</h2>
+<p>本书讨论的是一般哲学方法，而不是某一种哲学学说。所谓一般，并不是指一套适用于一切对象的抽象公式，而是指在哲学的理解、怀疑、批判与实践活动中反复出现的形式条件。哲学工作总要以某种方式使用语言、提出命题、追问根据、检验论证、设定目的并付诸行动；这些活动各有自己的规则，而这些规则并不依赖于某一具体学派的主张。</p>
+<p>本书把一般哲学方法分为四个相互关联的部分：一般理解方法、一般怀疑方法、一般批判方法与一般实践方法。理解是意义的展开，怀疑是对根据的悬置，批判是对条件与界限的审查，实践是意志的实现。四者并不是四个前后相继的阶段，而是同一方法的四个环节：理解已经包含怀疑的可能，怀疑以理解为前提，批判使怀疑获得尺度，实践则检验并改变前三者。</p>
+<p>本书的写法从语言开始。哲学不能直接站在世界之外发言，它首先在句子中活动；句子由词汇构成，词汇指称对象、标识可能性、引导句子的使用。由句子到行为，由行为到意义，由意义到感官与现象，由现象到理智与概念，由概念到意志与法则，理解的一般条件由此逐层展开。随后，怀疑方法检查命题、论证、论据与论题；批判方法审查这些检查所依赖的根据与标准；实践方法则讨论目的、手段、主体、客体、法则与效果。</p>
+<p>本书不提供一套可以机械套用的程序，也不承诺消除一切分歧。方法的力量在于使问题变得可检验：哪些句子有意义，哪些论证有效，哪些论据可靠，哪些论题值得追求，哪些批判有根据，哪些实践有结果。方法不能代替材料、经验和判断，但它可以防止我们在尚未明确问题时匆忙作答。</p>
+<p>本书尽量避免引用具体哲学家的名字，因为它的目的不是解释某人的学说，而是把哲学工作中常见的区分整理成一套可理解的结构。读者如果熟悉某些哲学传统，会看到这些区分与既有讨论的关联；作者不否认这些关联，但在正文中只保留方法本身所需要的概念。</p>
+<p>阅读本书不必严格按照顺序，但按照顺序最容易看到概念之间的依赖关系。每一节都从前一节留下的问题开始，并在结束时把问题引向下一节。最后，方法不是终点；当读者合上这本书，方法应当回到他自己的阅读、写作、怀疑、批判与行动之中。</p>
+</section>
+<section class="part">
+<div class="part-kicker">PART 01</div>
+<h2 id="part-1">一般理解方法</h2>
+<h3 id="sec-0"><span class="h-num">1</span>句子与词汇</h3>
+<p>句子是符号的序列。在表达的众多可行方式中，句子是其载体较易保存、复制并使自身得以传播的一类，且在具体语境中的理解相对固定。因此在需要较为准确地传达复杂信息时，人们多采用句子，而非未经编码的绘画、肢体动作、表情或声响——这些形式仍可以通过一定的编码方案准确地传达信息，但这相当于在现有共同语言的基础上额外拟定一种翻译方案，此时句子仍然作为理解与表达的基础。</p>
+<p>词汇是句子中可被独立解释的组成部分。在某些哲学工作的情境中，哲学家会拟定一个新的词汇，并给出对这一词汇的解释。这可以视为基于现有共同语言对这一词汇的翻译，同时这种解释也扩充了现有的共同语言，把新词汇引入了共同语言；被默认拥有扩充前的“现有共同语言”的主体一般是哲学家期待的读者，其范围可大可小，大到普罗大众，小到只有哲学家自己。但哲学家毕竟不是天生就会说话的，他们和普罗大众一样，也要在出生之后从头开始学习说话，因此那些对读者来说陌生的词汇必定依赖于从共同语言出发的某种解释路径。有时这一路径可以在哲学家的其他文本中找到，有时则要依赖读者的揣摩（譬如相关的文本证据由于种种原因丢失了，或是哲学家一开始就没有把自己设想的解释以文本的形式写下来，又或是哲学家引用了其他哲学家使用的概念而没有注明）。</p>
+<p>在本节，我将讨论句子与词汇的一般理解，及其遵循的一般规则。这里之所以限定“一般”，是由于在某些情况下，句子或词汇是作为单纯的感官对象而非理解对象被展示出来的，此时一般理解与一般规则就不再适用了。</p>
+<h4 id="sub-0"><span class="h-num">1.1</span>一般句法与构词</h4>
+<p>句法是约束句子的原则，它规定了词汇应当如何构成一个句子，易言之，句法是句子的形式。</p>
+<p>对于陈述句而言，必要的词汇有主语和谓语。其中谓语是用来约束主语的，它给出了主语所对应的对象的一种可能性，就被描述的状况来说，该状况是主语对应对象的一种存在方式。例如“足球是黑白相间的”，“足球”是句子的主语，“是黑白相间的”是句子的谓语。足球的黑白相间只是它的一种可能状态，当某个足球的表面遭到磨损或染色，它可能表现为其他的颜色。</p>
+<p>定义句是一种特殊的陈述句，其中主语对应一个单独的陈述句，而谓语约束的是这一单独的陈述句的主语。例如“三角形是由三条线段围成的封闭图形”，就其作为一种陈述句来理解，其主语为“三角形”，谓语为“是由三条线段围成的封闭图形”；而就其作为一种定义句理解，其原则上的主语（形式主语）为“任意对象”，而原则上的谓语（形式谓语）为“是三角形，当且仅当是由三条线段围成的封闭图形”。</p>
+<p>疑问句对应陈述句描述的可能性的不确定状态，结构上与陈述句对应，并用特定表述对应陈述句里的某一部分。例如对于“月亮距地表约38万公里”这样一个陈述句，既可以怀疑整个句子，即怀疑它的谓语（“月亮距地表约38万公里吗？”），也可以询问句子某个部分对应的信息（“月亮距地表大约多远？”），抑或直接用反问挑战这一陈述的可靠性（“难道月亮真的距地表38万公里吗？”）。其中，怀疑的用法以了解对应的陈述为前提，意味着索求一种确定性的根据，这个根据来自他人的担保或实践的检验；而询问的用法则以对相应信息的无知为前提，索求未知的信息；反问的用法则以对立的信念为前提，质疑陈述者对这一陈述担保的效力或是先前实践结果的有效性。</p>
+<p>诗句的句法相对自由，可以没有主语和谓语，其表达常依赖于声调、语气、重音、典故和意象，但这类信息是难以精准且简练地用文字呈现出来的。例如感叹句可以只有某个谓语辅以感叹号来表达，而列锦句则可以完全没有谓语，借代句的主语或宾语对应的对象则必须依赖语境判断，反讽句的解读则与字面理解相反。</p>
+<p>词汇作为句子的组成部分，同样是符号的序列，其组织方式依赖于符号的性质。对于汉字而言，单个汉字就可作为一个词汇，而汉字自身又有依赖偏旁部首的构造方式；对于字母文字而言，单个字母的含义是被略去的，取而代之的是词根、前缀和后缀，在某些语言中（例如德语）还可以见到由简单词汇拼接而成的复合词汇。</p>
+<p>以“地月距离约38万公里”为例。“地月距离”为一复合词汇，由“地”、“月”、“距离”三个简单词汇构成，其中“距离”虽有两个汉字，但必须合并释义；“约”表示判断的性质为估计；“38万”为标识数值的符号；“公里”为标识长度的量词，两个汉字须合并释义。对于音译外来词的汉语词汇，同样需要合并释义，其释义方式取决于汉字与外文构词法的对应情况。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-0-ex1"><span class="ex-num">1</span><span class="ex-text">区分“句子是词汇的序列”与“句子是词汇按规则构成的整体”，说明句法在其中的作用。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-0-ex2"><span class="ex-num">2</span><span class="ex-text">以“三角形是由三条线段围成的封闭图形”为例，分析它作为陈述句与作为定义句时主语、谓语的不同。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-0-ex3"><span class="ex-num">3</span><span class="ex-text">试说明疑问句、反问句与陈述句在句法结构上的对应关系，并各举一例。</span></label>
+</div>
+<h4 id="sub-1"><span class="h-num">1.2</span>词汇作为一种指示主体与对象关系的符号</h4>
+<p>词汇的第一种基本用法是指示对象。例如“地球”、“月亮”指代特定的天体；“天体”指代一类特定的物理对象；“对象”则指代一切可指代的事物与概念；“事物”则由两部分构成，“事”指代一切时间中的存在者，“物”指代一切空间中的存在者（注意，时间中的存在者未必不能是空间中的存在者，反之亦然）；“概念”则指代不受时间与空间约束的存在者；“存在者”指代感性与思维表象的根据；“根据”指代一类非对称形而上学关系中的关系项，这一关系项存在被视为另一关系项存在的前提；“前提”指代一类逻辑关系中的关系项，这一关系项是一个命题，该关系项的真值与另一关系项的真值相关，且该关系项的真值有相对优先性。</p>
+<p>词汇的第二种基本用法是标识对象的可能性。例如1.1涉及的各种谓词，它们标识了主语指代的对象的一种可能性。</p>
+<p>词汇的第三种基本用法是标识言说者使用句子的方式。例如1.1涉及的关于句法的提示词，它们标识了言说者如何使用对应的句子。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-1-ex1"><span class="ex-num">1</span><span class="ex-text">解释“事物”中“事”与“物”的区分，并说明这一区分是否穷尽了一切存在者。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-1-ex2"><span class="ex-num">2</span><span class="ex-text">分别给出一个指示对象、标识可能性、标识句子使用方式的词汇，并说明三者的区别。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-1-ex3"><span class="ex-num">3</span><span class="ex-text">“概念”被规定为不受时间与空间约束的存在者，你是否同意？请结合“根据”“前提”等词作出分析。</span></label>
+</div>
+<h4 id="sub-2"><span class="h-num">1.3</span>句子作为一种关联对象的函数</h4>
+<p>句子并不是词汇的简单堆积，它把某个对象与某种可能性关联起来。我们可以把句子理解为一种函数：主语提供被关联的对象，谓语提供关联的规则，句子整体则给出这一对象处于该可能性之中的判断。以“足球是黑白相间的”为例，“足球”是函数的自变量，“是黑白相间的”是函数所执行的规则，句子则把这一规则应用于该对象，从而得到“足球具有这种外观”这一可能状态。</p>
+<p>这种函数关系包含三个环节：定义域、规则与值。定义域是句子所谈论的对象或情境，规则是谓词所表达的性质或关系，值则是句子所断定的可能性是否成立。上下文、指示词和量词会改变定义域或参数；同一个句子在不同的语境中可以谈论不同的对象，也可以把同一对象置于不同的可能性之下。句子的意义并不等于它所对应的对象，而是它所执行的关联方式。</p>
+<p>复合句是这种函数的复合。连接词把若干句子的真值或可能性组织起来，“并且”“或者”“如果……那么”并不指称新的对象，而是规定了子句之间的组合方式；时态词把可能性定位于时间之中，模态词把可能性区分为现实、必然或应当；量词则把规则应用于一定范围内的对象。因此，理解一个复合句，就是理解它的各个组成部分如何被组织为更高一层的关联。</p>
+<p>把句子理解为函数，并不是要把语言还原为数学。它只是用一种较为清楚的方式指出：句子总是关于某物的句子，总是把某物置于某种规定之下，并且总是能够被肯定、否定、怀疑或重新解释。句子的这种关联结构，使它可以描述行为，也可以成为行为的内容；这正是下一节要讨论的问题。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-2-ex1"><span class="ex-num">1</span><span class="ex-text">用“主语—谓词—值”的结构分析“月亮距地球约38万公里”这一句子。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-2-ex2"><span class="ex-num">2</span><span class="ex-text">说明连接词、时态词、模态词和量词分别如何改变句子的函数结构。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-2-ex3"><span class="ex-num">3</span><span class="ex-text">有人把句子仅仅看作“对象与属性的组合”，这种看法遗漏了什么？请结合复合句分析。</span></label>
+</div>
+<h3 id="sec-1"><span class="h-num">2</span>语句与行为</h3>
+<p>理解一个句子，不能只停留在它的真值条件上，因为句子还出现在行为之中。一个句子可以描述一个动作，可以表达一个意图，也可以作为命令、承诺或判断的内容。要理解一个语句，就必须知道说话者用它做了什么，以及它在行为中占据了什么位置。语句与行为的关系，因此不是语言学之外的附加问题，而是理解语句本身的组成部分。</p>
+<p>我们可以从两个方向考察这种关系：其一，语句描述行为，行为是语句的对象；其二，语句作为行为的内容，行为是语句的实现或表达。前者要求我们说明行为如何被纳入语句的描述，后者要求我们说明语句如何进入行为的结构。两者共同表明，语句不是封闭的符号系统，而是实践的一部分。</p>
+<h4 id="sub-3"><span class="h-num">2.1</span>描述行为的语句</h4>
+<p>描述行为的语句通常使用动作动词，例如“他推开门”“她写下地址”“他们沿着河岸走”。这些语句并不仅仅记录身体的移动，它们把移动置于某种规则或意图之下。同样的手臂运动，可以被描述为“手臂抬起”，也可以被描述为“推门”，还可以被描述为“进入房间”；这些描述并不互相排斥，而是从不同层面回答不同的问题。</p>
+<p>行为描述的真假并不取决于是否发现了某种额外的“行为对象”，而取决于描述是否正确地把握了动作的规则。一个人可能在不知道门后有什么的情况下推门，也可能在推门时并没有意识到自己正在做什么；描述行为时，我们通常要指明动作的目的、理由和语境。理由说明与原因说明不同：前者把行为放在实践推理之中，后者把行为放在因果序列之中。</p>
+<p>行为描述具有第三人称与第一人称的差异。第三人称描述从外部观察动作，并尝试重构行为者的意图；第一人称报告则从行为者自身的角度给出理由。二者可以不一致，但并非必然冲突：一个人可能说不出自己为什么这样做，而旁观者可以从处境和习惯中看出理由。理解行为，因此需要把动作、意图、规则和语境联系起来。</p>
+<p>行为描述的范围是有限的。并非所有行为都是有意的：习惯、反射、表达和病态行为可能需要不同的描述方式；有些行为只能在事后被理解，有些行为则根本无法被完全纳入一个统一的描述。描述可以更精确或更含混，可以更接近行为者的自我理解，也可以更接近外部观察。语句对行为的描述，始终是一种带有视角的理解。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-3-ex1"><span class="ex-num">1</span><span class="ex-text">区分“手臂抬起”“推开门”“进入房间”这三种描述，说明它们各自把握了行为的哪一层规则。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-3-ex2"><span class="ex-num">2</span><span class="ex-text">以“他因迟到而跑步”为例，说明理由说明与原因说明的区别。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-3-ex3"><span class="ex-num">3</span><span class="ex-text">第三人称行为描述与第一人称行为报告可能不一致。这种不一致是否意味着其中一方必定虚假？为什么？</span></label>
+</div>
+<h4 id="sub-4"><span class="h-num">2.2</span>作为行为内容的语句</h4>
+<p>语句不仅可以描述行为，还可以成为行为的内容。当一个人说“我明天来”，这句话的内容是“明天我来”，而说出这句话的行为则可能是一次承诺、一次威胁、一次请求或一次玩笑。内容与行为方式必须区分：内容是被说出、被相信、被命令或被意图的东西，行为方式则是说话者以何种力量把这一内容提出来。</p>
+<p>语言学通常把这种区分表述为内容与力量的区别。同一个内容可以被断言、被疑问、被命令、被愿望；断言要求真，疑问要求回答，命令要求执行，愿望则表达一种态度。力量并不完全存在于内容之中，它还需要语法、语调、语境和制度来标明。因此，理解一个作为行为内容的语句，既要理解它所说的内容，也要理解它要求听者做什么。</p>
+<p>作为行为内容的语句还进入实践推理。一个人想要完成某件事，会形成关于目的和手段的判断：“我要到达河对岸”“这座桥可以过去”“所以我应当过桥”。这些判断的内容并不是对事实的旁观记录，而是对行动的规定。行为的内容可以是意图，可以是计划，也可以是对行动的评价；它使行为具有方向，并使行为者能够对自己的行为负责。</p>
+<p>内容与行为的关系是规范的，而不是单纯的因果的。一个人可以做出与自己所说的内容不一致的行为，也可以在行为中改变自己原先表达的内容；语句可以掩饰行为，也可以指导行为。理解行为，因此不能只记录行为的外形，还要理解行为者所接受的内容，以及这些内容在行为中如何被实现、违背或修正。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-4-ex1"><span class="ex-num">1</span><span class="ex-text">区分“我明天来”这句话的内容与它可能的言语行为方式。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-4-ex2"><span class="ex-num">2</span><span class="ex-text">以“我承诺明天来”为例，说明内容、力量与行为之间的关系。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-4-ex3"><span class="ex-num">3</span><span class="ex-text">一个行动者能否做出与自己所表达的内容完全相反的行为而不自相矛盾？请分析。</span></label>
+</div>
+<h3 id="sec-2"><span class="h-num">3</span>词汇与意义</h3>
+<p>前两节从句子出发，讨论了语句如何关联对象、如何进入行为。现在需要回到句子的组成部分，考察词汇的意义。意义并不是附加在词汇之上的一件东西，也不是每个人头脑中的一幅图像；意义是词汇在句子和实践中所承担的职能。一个词的意义，表现为它如何被使用、如何与其他词区分、如何在具体语境中引导理解。</p>
+<p>因此，词汇的意义至少涉及三个层面：它指称什么对象，它以何种方式指称该对象，以及它在什么时候、由谁、被用来做什么。指称、含义和用法并不总是重合；同一个对象可以由不同的词指称，同一个词也可以在不同语境中指称不同的对象。理解词汇，就是理解这些层面的区分与联系。以下先讨论简单词汇，再讨论引导词汇的词汇和引导句子的词汇。</p>
+<h4 id="sub-5"><span class="h-num">3.1</span>简单词汇</h4>
+<p>简单词汇是不能再以同样方式分析的词汇，例如名称、谓词、逻辑词和指示词。它们看起来是最基本的语言单位，但“基本”并不意味着它们可以被单独定义为某种感觉或图像。名称指称对象，谓词分类对象，逻辑词组织可能性，指示词则依赖说话者的位置、时间和语境。简单词汇的简单性，是相对于一个语言系统而言的。</p>
+<p>名称的意义不能只靠指物定义来说明。指物定义需要手指、对象和背景；如果没有已经掌握的语言和分类实践，指物动作本身并不能确定指的是对象的颜色、形状、部分还是整体。谓词的意义同样不能只靠列举对象来说明，因为谓词要求一个规则，使人们能够判断新的对象是否属于这个类。逻辑词的意义更不是对象，它们的功能是规定命题之间的组合方式。</p>
+<p>简单词汇的掌握，通常通过训练、纠正和反复使用来实现。学习者先在最简单的语境中使用词汇，然后逐渐扩展它的适用范围；这种扩展不是任意的，而是受到共同体实践的约束。一个词的意义，因此可以被理解为一种使用规则，而不是一种心理内容。心理图像可以帮助记忆，但不能替代规则。</p>
+<p>简单词汇也不是绝对不可分析的。许多看似简单的词，可以在更复杂的语境中被解释、翻译或替换。但分析必须在某处停止，否则解释会无限倒退。所谓简单，只是说它在一个既定语言系统中不再需要以其他词汇来定义；这并不排除它可以在另一个系统中被重新理解。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-5-ex1"><span class="ex-num">1</span><span class="ex-text">为什么指物定义不能单独确定一个词的意义？请用“这是红色”或“这是桌子”说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-5-ex2"><span class="ex-num">2</span><span class="ex-text">名称、谓词、逻辑词、指示词在句子中的职能有何不同？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-5-ex3"><span class="ex-num">3</span><span class="ex-text">“简单词汇”是否绝对简单？请结合一个可以进一步分析的例子说明。</span></label>
+</div>
+<h4 id="sub-6"><span class="h-num">3.2</span>引导词汇的词汇</h4>
+<p>语言中有一类词汇，它们不直接指称对象，而是用来谈论语言本身，例如“词”“句子”“意义”“指称”“定义”“翻译”“所谓”等。这类词汇引导我们进入语言，使我们能够把一个词作为词来讨论，把一个句子作为句子来考察。它们不是站在语言之外的神奇词汇，而是语言内部用来组织语言理解的工具。</p>
+<p>定义是这类词汇最典型的用法。定义可以是明确的，也可以是隐含的；可以是约定，也可以是对既有用法的描述。一个哲学家引入新词时，通常会给出定义或解释，把新词连接到既有的词汇和实践之上。这种连接既改变了新词的适用范围，也改变了既有词汇的意义；因此，定义并不是中立的翻译，而是一次语言的重组。</p>
+<p>翻译同样属于引导词汇的用法。翻译把一个语言系统中的词汇映射到另一个语言系统，但这种映射很少是逐词对应的。译者需要根据上下文、习惯和目的选择表达方式，并承担误译、过译或欠译的风险。翻译的困难表明，词汇的意义并不是孤立的对应物，而是由整个语言系统和实践背景共同支撑的。</p>
+<p>引导词汇的词汇自身也受使用条件的约束。我们用词汇来定义词汇，用句子来解释句子，这看起来是一种循环；但只要这种循环植根于共同的实践，它就不是恶性的。引导词汇使原本隐含在语言使用中的规则变得明确，使我们能够反思自己的理解方式。对这类词汇的考察，是从说话过渡到反思的关键一步。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-6-ex1"><span class="ex-num">1</span><span class="ex-text">举例说明“定义”如何把一个新词引入既有语言，并改变既有词汇的使用。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-6-ex2"><span class="ex-num">2</span><span class="ex-text">翻译是否可能做到逐词对应？请以“意义”“根据”“对象”等词的翻译为例。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-6-ex3"><span class="ex-num">3</span><span class="ex-text">用词汇定义词汇是否必然陷入恶性循环？请说明你的理由。</span></label>
+</div>
+<h4 id="sub-7"><span class="h-num">3.3</span>引导句子的词汇</h4>
+<p>另一类词汇不指向对象，也不谈论词汇本身，而是引导整个句子的理解方式，例如连接词、时态词、模态词、语气词和话语标记。它们告诉听者应当把句子当作断言、假设、命令、愿望还是疑问，告诉听者句子中的可能性是现实的、必然的还是应当的。没有这些词，句子的内容仍然可以大致识别，但句子的使用方式会变得模糊。</p>
+<p>逻辑连接词是引导句子的典型。它们并不增加新的对象，而是规定子句之间的真值关系；“并且”要求两个子句同时成立，“或者”允许至少一个成立，“如果……那么”把前件与后件联系起来。模态词则规定可能性的等级：“必然”“可能”“应当”各自对应不同的有效性要求。时态词把句子的内容定位于过去、现在或未来，使同一个内容在不同的时间位置上获得不同的真假。</p>
+<p>话语标记进一步把句子放入对话和实践之中。“据说”把内容的根据归于他人，“显然”把内容置于共同接受的前提之下，“也许”降低断言的强度，“请”把内容转化为请求。这些标记并不改变句子的命题内容，却改变了听者接受该内容的方式。理解一个句子，因而不只是理解它的词汇和语法，还要理解它被置于何种引导之下。</p>
+<p>引导句子的词汇也表明，句子与其使用方式之间没有截然分开的界线。一个句子的意义已经包含它如何被使用的线索；一个句子的使用方式又反过来影响它的意义。当引导方式不明确时，句子就会产生歧义：听者不知道说话者是在陈述、建议还是反讽。消除这种歧义，需要回到语境、说话者的意图和共同的实践。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-7-ex1"><span class="ex-num">1</span><span class="ex-text">分别说明“并且”“如果……那么”“必然”“据说”在句子中的引导作用。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-7-ex2"><span class="ex-num">2</span><span class="ex-text">同一个命题内容可以用陈述、疑问、命令三种方式提出。请各造一例，并指出引导方式的差别。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-7-ex3"><span class="ex-num">3</span><span class="ex-text">当句子的引导方式不明确时，为什么会产生歧义？请举一个例子。</span></label>
+</div>
+<h3 id="sec-3"><span class="h-num">4</span>感官与现象</h3>
+<p>前面讨论的句子、行为和意义，主要属于语言与理解的层面。但理解并不只发生在符号之间；它还涉及感官所给予的东西。感官材料最初只是被感受到的内容，它们要成为对象、成为现象，还需要被某种规则统一起来。因此，从语言到感官，并不是从意义退回混沌，而是从一种理解形式过渡到另一种理解形式。</p>
+<p>在这一节，现象不是指主观幻觉，也不是指隐藏在现象背后的不可知之物。现象是感官表象在法则之下被统摄之后所呈现的对象世界。要理解现象，就必须同时说明感性表象的时序性、统摄表象的法则，以及现象与法则之间的关系。三者共同构成了经验的可能性条件。</p>
+<h4 id="sub-8"><span class="h-num">4.1</span>感性表象及其时序性</h4>
+<p>感性表象是感官受到刺激后所产生的表象，它包含颜色、声音、触感等性质，也包含空间与时间的秩序。感受本身是当下的、直接的，但表象可以被保存、再现、比较和期待。一个颜色被看见，与一个颜色被记住、被认出、被置于某个对象之上，并不是同一件事。感性表象因此既有接受性的一面，也有综合性的一面。</p>
+<p>时间性是感性表象最根本的结构之一。感受总是依次发生，但“依次发生”本身并不是一个当下的印象；要知道两个印象谁先谁后，必须保留前一个印象，并在当前印象中期待后续。意识因此不是一连串彼此孤立的瞬间，而是以保留和展望的方式把过去、现在与未来联结起来。没有这种联结，时间秩序就无法被经验。</p>
+<p>同时性与继起性是时间秩序的两个基本形式。我们可以把若干表象经验为同时存在，也可以把它们经验为前后相继；但“同时”并不是一种额外的感觉，“相继”也不是简单地由两个印象的先后排列自动给出。时间秩序需要一个统一的意识，把不同的表象放在同一个时间序列之中。这个统一的意识，就是后面所说的统摄活动的根据。</p>
+<p>感性表象还带有视角性和可错性。同一个对象可以从不同角度、在不同光线和不同距离下被看见；错觉和幻觉表明，感官所给予的内容并不总是与对象的真实状态一致。但可错性并不取消感性表象的实在性：它恰恰说明，感官内容是理解的对象，需要经过规则的校正和统一，才能成为关于对象的经验。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-8-ex1"><span class="ex-num">1</span><span class="ex-text">区分感受、感性表象与对象知觉，说明三者之间的关系。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-8-ex2"><span class="ex-num">2</span><span class="ex-text">为什么说时间秩序不是现成地给予的？请用“同时”与“相继”的区分说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-8-ex3"><span class="ex-num">3</span><span class="ex-text">错觉和幻觉是否表明感性表象完全不可靠？请结合视角性作出分析。</span></label>
+</div>
+<h4 id="sub-9"><span class="h-num">4.2</span>统摄感性表象的法则</h4>
+<p>单个的感性表象还不能构成对象。要把杂多的感官内容统一为一个对象，必须依靠规则；这些规则规定了表象之间如何联结、如何保持、如何归属。联想、恒常性、因果性和时空形式，都是这种统摄活动的表现。没有规则，表象只是杂多；没有表象，规则也无从应用。</p>
+<p>统摄活动的最基本形式是自我意识的统一。所有被我意识到的表象，都必须能够归属于同一个“我思”；否则，它们就无法被认作我的表象，也无法被放入一个共同的经验世界。这种统一并不是说有一个固定的自我实体，而是说，表象必须能够被同一个意识活动所联结。规则的必然性，正来自这种联结的可能性。</p>
+<p>统摄并不是把现成的概念套在现成的材料上。概念需要图式，才能被应用于感性直观；图式是概念在时间中的规定方式。例如，“原因”不是一件可以直接看见的东西，它表现为某种规则的相继；“实体”不是一种可感的性质，它表现为变化中的持存。通过图式，概念才与感性表象发生关系。</p>
+<p>统摄法则的作用是构成性的，而不是描述性的。它们不告诉我们世界上实际存在哪些对象，而是告诉我们，什么样的表象联结才能成为经验的对象。不同的经验框架可以有不同的具体法则，但任何经验都必须满足某种统一性和可联结性。法则的普遍性，因此不是经验的概括，而是经验之所以可能的条件。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-9-ex1"><span class="ex-num">1</span><span class="ex-text">解释“没有规则，表象只是杂多；没有表象，规则也无从应用”。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-9-ex2"><span class="ex-num">2</span><span class="ex-text">以“原因”或“实体”为例，说明概念如何通过图式与感性直观发生关系。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-9-ex3"><span class="ex-num">3</span><span class="ex-text">统摄法则是构成性的而非描述性的，这是什么意思？请举例说明。</span></label>
+</div>
+<h4 id="sub-10"><span class="h-num">4.3</span>现象作为囿于法则的表象</h4>
+<p>现象是感官表象在法则之下被统一之后所呈现的对象世界。它不同于单纯的感官印象，也不同于物自身。现象总是对一个主体而言的现象，但它并不因此就是主观的；当表象的联结满足普遍有效的规则时，现象就具有了客观性。客观性并不是脱离主体的存在，而是主体间可传达、可检验的秩序。</p>
+<p>现象与物自身的区分，是理解有限性的关键。我们所能认识的，是事物在我们感性和理智的形式之下所呈现的样子；事物离开这些形式之后是什么，我们无法以经验的方式回答。这个区分并不是说物自身是另一个世界，而是说，认识总是带有条件。承认这种条件，可以防止我们把经验中的秩序绝对化为事物的全部真相。</p>
+<p>科学活动是现象构造的延伸。它用更精确的法则、更系统的测量和更广泛的实验，把日常经验中的现象纳入统一的解释。但科学并没有离开现象，它仍然在感性与理智的条件之下工作。日常感知和科学研究之间的区别，是规则的精密度和系统的广度，而不是是否接触“真实世界”。</p>
+<p>现象也不是一层遮蔽真实的帷幕。它就是我们能够认识的方式；在现象之中，事物以其可理解的形式出现。说某物是现象，并不是说它不真实，而是说它的被给予方式受到感性和理智条件的限制。理解这一点，才能既坚持经验的实在性，又保持对认识限度的自觉。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-10-ex1"><span class="ex-num">1</span><span class="ex-text">现象与单纯感官印象、物自身分别有何区别？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-10-ex2"><span class="ex-num">2</span><span class="ex-text">为什么现象具有客观性，而不仅仅是主观印象？请从主体间可传达性角度说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-10-ex3"><span class="ex-num">3</span><span class="ex-text">科学是否离开了日常现象？请结合法则的精确化与系统化作出分析。</span></label>
+</div>
+<h3 id="sec-4"><span class="h-num">5</span>理智与概念</h3>
+<p>感性提供直观，理智提供概念。直观给予杂多的内容，概念则把这些内容统一为对象。没有感性，概念是空的；没有概念，直观是盲的。理智并不是一种与感性并列的、可以直接把握物自身的能力，而是一种通过概念进行判断、推理和统一的能力。</p>
+<p>从现象到概念的过渡，标志着理解从接受性转向自发性。理智不让对象简单地作用于自己，而是以规则去规定对象。但理智的这种自发性仍然受到直观的限制；它不能凭空创造对象，只能在感性给予的材料上建立对象。以下从非感性表象的时间性疑难开始，讨论概念的职能与理智的界限。</p>
+<h4 id="sub-11"><span class="h-num">5.1</span>非感性表象及其时间性疑难</h4>
+<p>并非所有表象都来自感官。概念、数、命题、价值和规范，都是以非感性的方式被把握的。我们看不见“数”，也摸不到“应当”，但我们能够理解它们、使用它们，并在它们之间进行推论。非感性表象的存在，表明理解并不只是对感性材料的整理，它还涉及一种不直接依赖于感官的内容。</p>
+<p>非感性表象带来一个时间性疑难。概念和命题似乎是超时间的：它们不随某个人的心理状态而改变，也不在某个时刻开始或结束。但我们对概念的把握、对命题的判断，却发生在时间之中。一个从未被思考过的定理，在某种意义上一直有效；而一个人第一次想到它，却是一个有时间的过程。如何理解这种“内容超时间、活动在时间中”的关系？</p>
+<p>解决这一疑难，需要区分表象的活动与表象的内容。思考一个概念的活动是心理的、时间的；概念本身的意义却是由规则构成的，不因某次思考而发生。我们可以说，某人在某个时刻理解了某个概念，但不能说这个概念在某个时刻才成为它自己。个别与一般、发生与有效，并不是同一层面的问题。</p>
+<p>这种区分并不把概念变成神秘的实体。概念的有效性依赖于语言和实践中的规则，而规则可以在时间中被使用、修改和传承。非感性表象的时间性疑难，因此提醒我们：理解既发生在具体的历史处境中，又指向超出当下处境的内容。理智的任务，就是在时间性的活动中把握这种非时间性的有效性。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-11-ex1"><span class="ex-num">1</span><span class="ex-text">列举几种非感性表象，并说明它们为何不能直接由感官给予。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-11-ex2"><span class="ex-num">2</span><span class="ex-text">如何区分“思考一个概念的活动”与“概念本身的内容”？这一区分能否解决时间性疑难？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-11-ex3"><span class="ex-num">3</span><span class="ex-text">如果概念的有效性不随时间改变，它又如何能在历史中被修改？请尝试调和。</span></label>
+</div>
+<h4 id="sub-12"><span class="h-num">5.2</span>概念作为非感性表象的一种可能基底</h4>
+<p>概念是理智用来统一表象的规则。它不是一幅心理图像，也不是一个可以单独指认的对象；概念是一种能力，使我们能够认出某个对象属于某个类，能够把新的情况纳入已有的规定。拥有一个概念，意味着能够正确地使用它，能够在适当的时候把它与其他概念区分开来。</p>
+<p>概念的形成经历抽象、概括和定义的过程，但这些过程并不是从个别中机械地抽取共同点。概念的选择取决于实践的兴趣和理论的框架；哪些差异被视为本质的，哪些差异被视为偶然的，往往由使用概念的目的决定。概念因此既有客观的约束，也有历史的可变性。</p>
+<p>概念可以分为经验概念和纯粹概念。经验概念来自对具体对象的归纳和比较，纯粹概念则不依赖于任何特殊的经验内容，例如因果性、必然性、统一性等。纯粹概念不是从经验中概括出来的，但它们只有在经验中才有应用。经验概念如果离开了纯粹概念，就无法形成统一的经验；纯粹概念如果离开了经验概念，就会成为空洞的形式。</p>
+<p>概念还具有不同程度的确定性。有些概念有明确的定义和边界，有些概念则依靠范例、家族相似和语境来使用。概念的这种开放性并不削弱它的认识功能，反而使它能适应新的情况。概念作为非感性表象的基底，提供的是规则和形式，而不是感性的内容；它使对象能够被识别、被判断、被纳入推理。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-12-ex1"><span class="ex-num">1</span><span class="ex-text">概念是心理图像、规则还是能力？请比较三种说法。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-12-ex2"><span class="ex-num">2</span><span class="ex-text">以“游戏”或“正义”为例，说明概念的开放性与家族相似。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-12-ex3"><span class="ex-num">3</span><span class="ex-text">纯粹概念与经验概念有何区别？二者为何缺一不可？</span></label>
+</div>
+<h4 id="sub-13"><span class="h-num">5.3</span>理智作为一种根据概念进行理解的能力</h4>
+<p>理智是按照概念进行理解的能力。它不直接接受对象，而是通过判断把个别置于普遍之下，通过推理把命题与命题联系起来。判断是理智的基本活动：它断定某个对象具有某种性质，或某个事件属于某种关系。没有判断，概念就只是悬空的规则；没有概念，判断就无法进行。</p>
+<p>判断需要图式，也需要语境。把某个对象归入某个概念，并不是简单地查看它是否符合一张清单；它需要对情境的把握、对相关特征的辨别，以及对例外情况的处理。理智的成熟，表现为能够根据语境选择合适的概念，能够识别概念的适用范围，能够在冲突的判断之间进行权衡。</p>
+<p>理智的界限在于，它不能脱离感性直观而认识对象。概念可以指导经验，但不能代替经验；推理可以扩展知识，但不能凭空产生新的内容。当理智试图越过经验的界限，去认识物自身或绝对整体时，它就会陷入无法检验的思辨。界限意识并不是理智的缺陷，而是理智自我理解的一部分。</p>
+<p>理智最终要过渡到意志。理解一个概念，不只是把它当作描述的工具，也意味着准备按照它去行动。当概念涉及应当、目的和价值时，理智就进入了实践的领域。意志不是与理智无关的冲动，而是按照概念和法则规定自身行动的能力。理智与意志的统一，构成了从理论理解到实践理解的桥梁。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-13-ex1"><span class="ex-num">1</span><span class="ex-text">为什么说判断是理智的基本活动？请结合“个别—普遍”的关系说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-13-ex2"><span class="ex-num">2</span><span class="ex-text">概念不能脱离感性直观。请用“原因”概念在经验中的应用说明这一点。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-13-ex3"><span class="ex-num">3</span><span class="ex-text">理智试图认识物自身时为何会陷入思辨？界限意识对理智有何积极意义？</span></label>
+</div>
+<h3 id="sec-5"><span class="h-num">6</span>意志与法则</h3>
+<p>理解并不止于认识世界，它还指向行动。理智以概念规定对象，意志则以表象规定自身。意志不是盲目的冲动，而是按照某种法则规定行动的能力；它把“应当”引入世界，使行动不再只是因果过程的延续，而成为有根据的实现。</p>
+<p>从理智到意志的过渡，并不是从理论领域跳到另一个无关领域。概念已经包含规范的可能：当我们理解一个目的、一条规则或一种价值时，我们就已经在准备按照它行动。意志把这种规范性的可能变为现实，把概念从描述对象转向规定行动。本节先讨论命令语句如何表象法则，再讨论命令的客体与主体，最后说明意志为什么是命令的基础。</p>
+<h4 id="sub-14"><span class="h-num">6.1</span>命令语句作为法则的表象</h4>
+<p>命令语句不描述事实，而是提出要求。它说“应当这样做”，而不是“事实上这样做”。一个命令可以针对单个行动，也可以针对一类行动；可以是临时的，也可以是普遍的。当命令被提升为普遍的要求时，它就表现为法则。命令语句因此是法则的表象：它把一种应当的关系用语言固定下来，使行动者能够理解并要求自己。</p>
+<p>命令与法则之间仍有区别。不是每一个命令都是法则：任意的命令、一时的请求、单纯的建议，都不一定具有普遍性。法则要求有效性，要求对同类情况中的行动者都适用；命令则可能只针对特定的人、特定的时刻和特定的目的。命令可以表达法则，也可以违背法则、试探法则或伪装成法则。</p>
+<p>命令语句的结构包含内容与力量两个方面。内容是所要求的行动或状态，力量则是这一要求所具有的约束性。同一个内容可以是建议、请求、命令或法则；“请关门”“你必须关门”“所有人都应当关门”在内容上相近，在力量上却不同。命令的语法、语境和制度，决定了它的约束力。</p>
+<p>命令语句不预言行动。它不保证行动一定会发生，也不从行动的发生反推命令的真假。命令的有效性在于它是否有根据、是否正当、是否能够被行动者接受，而不在于它是否被实际服从。即使一个命令被违抗，它仍然可能是有效的；即使一个命令被服从，它也可能缺乏根据。命令的这种规范性，使它区别于描述和预测。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-14-ex1"><span class="ex-num">1</span><span class="ex-text">命令与法则有何区别？是否每个命令都能成为法则？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-14-ex2"><span class="ex-num">2</span><span class="ex-text">区分命令的内容与力量，并说明同一内容如何在不同语境中具有不同力量。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-14-ex3"><span class="ex-num">3</span><span class="ex-text">命令的有效性是否取决于它是否被服从？请说明理由。</span></label>
+</div>
+<h4 id="sub-15"><span class="h-num">6.2</span>命令的客体与主体</h4>
+<p>命令的客体是所要求的行为、状态或结果。它可以是一个具体的动作，例如“关上门”；可以是一个持续的状态，例如“保持沉默”；也可以是一种品格或关系，例如“应当诚实”。客体规定了命令的内容，也规定了行动的方向。命令的客体越具体，行动者越容易判断自己是否服从；但具体的命令也可能局限于眼前的情况，无法涵盖更广泛的实践。</p>
+<p>命令的主体是被要求行动的人。主体必须是能够理解命令、选择行动并承担责任的行动者。命令不是对物体的操纵，而是对能够领会要求的行动者的召唤。主体可以是个人，也可以是集体；可以是直接听到命令的人，也可以是被法则所约束的所有人。命令的主体性，使命令与单纯的因果控制区别开来。</p>
+<p>命令还预设一个发出者或权威。谁有资格提出要求，要求以何种名义被提出，决定了命令的约束力。权威可以来自传统、制度、契约或理性自身；但无论来源如何，权威都必须能够被行动者理解。一个不能被理解的命令，即使来自最高权威，也无法成为行动的理由。</p>
+<p>命令的客体、主体与权威之间，可能发生冲突。一个命令要求某人做某事，但该行动可能损害他人；一个权威声称自己有普遍的立法权，但受约束者并不承认这种权威。命令的这些冲突，推动我们追问命令的根据：为什么某些命令具有约束力，而另一些只是任意的要求？这个问题把我们引向意志。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-15-ex1"><span class="ex-num">1</span><span class="ex-text">命令的客体、主体与权威各指什么？请用“所有人应当诚实”分析。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-15-ex2"><span class="ex-num">2</span><span class="ex-text">第一人称“我应当”、第二人称“你必须”、第三人称“所有人都应当”在约束方式上有何不同？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-15-ex3"><span class="ex-num">3</span><span class="ex-text">一个命令如果不能被行动者理解，它还能成为行动理由吗？为什么？</span></label>
+</div>
+<h4 id="sub-16"><span class="h-num">6.3</span>意志作为命令的基础</h4>
+<p>意志是命令的基础，因为命令归根到底是对行动能力的召唤。一个命令只有针对能够按照表象行动的意志，才有意义。意志能够把某个目的表象给自己，并按照这个表象选择行动；命令则把这种目的以要求的形式提出来。没有意志，命令就只是声音；没有命令，意志就缺乏确定的方向。</p>
+<p>意志有经验的方面，也有纯粹的方面。经验的意志受欲望、习惯和外在条件影响，它可以选择手段，却未必能够审查目的本身。纯粹的意志则不依赖任何特殊的欲望，它按照普遍法则规定自身，要求自己的行动能够成为普遍的行动。命令的约束力，最终依赖于这种纯粹的意志：行动者不仅服从外在的要求，而且能够把要求理解为自己的要求。</p>
+<p>意志与选择不同。选择总是在既定的目的之间进行，意志则可以审查目的本身。一个人可以选择更快的手段，也可以选择更正当的手段；当他追问“我是否应当追求这个目的”时，他就已经超出单纯的选择，进入了意志的自我立法。意志的自由，不是任意选择的能力，而是按照自己能够认可的理由行动的能力。</p>
+<p>意志也需要理解。一个行动者如果不知道自己在做什么、为什么这样做，他的意志就无法成为真正的意志；他只是在重复习惯或服从冲动。理解使意志能够反思自己的目的，能够把行动的根据提出来接受检验。意志与理解的统一，表明理论理性与实践理性并不是两个分离的能力；它们共同构成一个能够自我规定、自我理解的存在者。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-16-ex1"><span class="ex-num">1</span><span class="ex-text">经验的意志与纯粹的意志有何区别？命令的约束力为何最终依赖于后者？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-16-ex2"><span class="ex-num">2</span><span class="ex-text">意志与选择有何不同？请用“选择手段”与“审查目的”说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-16-ex3"><span class="ex-num">3</span><span class="ex-text">意志为什么需要理解？一个不理解自己行为的人还能否被称为有意志的行动者？</span></label>
+</div>
+</section>
+<section class="part">
+<div class="part-kicker">PART 02</div>
+<h2 id="part-2">一般怀疑方法</h2>
+<h3 id="sec-6"><span class="h-num">1</span>命题与论证</h3>
+<p>理解方法展开之后，怀疑方法从理解的根据处开始。怀疑不是简单的否定，也不是拒绝一切判断；它是对一个命题是否成立、一个论证是否有效、一个论据是否可靠、一个论题是否有意义的悬置与追问。要怀疑，首先要知道被怀疑的是什么；因此，怀疑方法的第一项工作，是把语句摆成可以被检验的命题，并考察由命题构成的论证。</p>
+<p>命题是能够承担真假的判断内容。一个句子可以表达一个命题，但句子本身不等于命题：不同的句子可以表达同一个命题，同一个句子在不同的语境中也可以表达不同的命题。论证则是由命题组成的序列，其中一些命题作为前提，另一些命题作为结论。怀疑从这里开始，因为只有能够被真值评价的东西，才谈得上成立或不成立。</p>
+<h4 id="sub-17"><span class="h-num">1.1</span>陈述句作为命题的基本形式</h4>
+<p>陈述句是表达命题的基本形式。它断言某个对象具有某种性质，或某些对象处于某种关系之中。陈述句的结构，使它能够被肯定、否定、怀疑和检验；它的内容可以被分解为主语、谓词和语境条件，它的真假则取决于这些条件是否满足。陈述句因此是命题最自然的载体。</p>
+<p>陈述句与命题之间并不是一一对应的。一个陈述句可能因为语境不明而无法确定真假；一个命题也可能由多个陈述句以不同方式表达。命题是句子的意义中承担真值的部分，而不是句子的语音或书写形式。当我们把一个陈述句当作命题来考察时，我们关心的是它说了什么，而不是它由哪些字词组成。</p>
+<p>陈述句也可以是复合的。连接词把简单命题组合成更复杂的命题，量词把谓词应用于一定范围内的对象，模态词则把命题置于必然、可能或应当的层次。这些复合结构使命题能够表达比单个陈述更复杂的判断，也使怀疑能够深入到判断的内部：一个复合命题可能因为某个子命题不成立而失效，也可能因为连接方式不当而失去意义。</p>
+<p>陈述句作为命题的基本形式，并不意味着所有命题都必须以陈述句出现。疑问、命令和感叹也可以被改造成命题，只是这种改造需要额外的步骤。陈述句之所以是基本形式，是因为它直接呈现了真假评价的结构；其他语句的命题化，则要借助这种结构来说明。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-17-ex1"><span class="ex-num">1</span><span class="ex-text">陈述句与命题是否一一对应？请举例说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-17-ex2"><span class="ex-num">2</span><span class="ex-text">复合陈述句如何表达比简单陈述更复杂的判断？请分析其结构。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-17-ex3"><span class="ex-num">3</span><span class="ex-text">为什么说陈述句是命题的基本形式，而不是唯一形式？</span></label>
+</div>
+<h4 id="sub-18"><span class="h-num">1.2</span>非陈述句的命题化</h4>
+<p>疑问句、命令句和感叹句不是陈述句，但它们都可以在某种意义上被命题化。疑问句“月亮距地球多远”可以被改造成“月亮距地球的距离是一个确定的数值”；命令句“关上门”可以被改造成“你应当关门”或“关门是所要求的”；感叹句“多美的景色”可以被改造成“这处景色是美的”。命题化使这些语句进入真假评价的范围。</p>
+<p>命题化不是把原句的意思完全保留下来。疑问的语气、命令的约束力、感叹的情感色彩，在转化为命题时都会有所改变。疑问句的命题化可能只保留它所询问的信息，而丢失提问者的无知或好奇；命令句的命题化可能只保留所要求的行动，而丢失命令的权威；感叹句的命题化可能只保留评价内容，而丢失表达的强度。命题化因此是一种取舍，而不是无损失的翻译。</p>
+<p>命题化仍然是有用的。怀疑需要知道一个语句在什么条件下可以被接受或拒绝；非陈述句虽然不直接断言事实，却预设了某些命题。疑问预设了所询问的信息存在，命令预设了行动的可能性和某种规范，感叹预设了评价的标准。把这些预设揭示为命题，可以使怀疑从模糊的态度转向明确的检验。</p>
+<p>命题化也有其限度。某些表达方式的意义可能无法完全用命题来穷尽，例如诗歌的节奏、仪式的行为、身体的姿态。对这些表达，怀疑不能简单地要求它们提供命题，而应当考察它们所依赖的实践和语境。命题化是怀疑的一种手段，而不是理解一切表达的万能形式。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-18-ex1"><span class="ex-num">1</span><span class="ex-text">把“关上门”“月亮有多远”“多美的景色”分别命题化，并说明命题化过程中丢失了什么。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-18-ex2"><span class="ex-num">2</span><span class="ex-text">疑问、命令、感叹各自预设了哪些命题？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-18-ex3"><span class="ex-num">3</span><span class="ex-text">命题化是否有极限？请以诗歌、仪式或身体姿态为例说明。</span></label>
+</div>
+<h4 id="sub-19"><span class="h-num">1.3</span>论证作为囿于法则的命题序列</h4>
+<p>论证是由命题构成的序列，其中前提为结论提供支持。一个论证不只是把若干命题放在一起；它要求前提与结论之间存在某种关系，使我们可以从前提出发接受结论。这种关系就是推论关系。论证因此是囿于法则的命题序列：法则规定了哪些命题可以推出哪些命题。</p>
+<p>论证可以是演绎的，也可以是归纳的。演绎论证要求前提必然支持结论；归纳论证则要求前提对结论提供一定程度的支持。两者的区别不在于是否使用逻辑，而在于支持的程度和形式。怀疑方法要考察的，不只是结论是否为真，还包括前提与结论之间的支持关系是否成立。</p>
+<p>论证可以采取多种形式：从一般到个别，从个别到一般，从原因到结果，从结果到原因，从假设到检验。不同的形式有不同的适用条件，也有不同的失误方式。一个论证在某个领域中有效，在另一个领域中可能无效；一个论证在形式上有效，在内容上可能缺少根据。怀疑需要同时考察形式与内容。</p>
+<p>论证还是一种社会性的实践。提出论证的人希望说服他人，接受论证的人要求理由，反驳论证的人指出漏洞。论证的规则不是个人心理的规律，而是共同体承认的规范。正因为论证是可公共检验的，怀疑才能够在人与人之间展开，而不是停留在个人的猜测之中。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-19-ex1"><span class="ex-num">1</span><span class="ex-text">论证与命题的简单堆积有何区别？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-19-ex2"><span class="ex-num">2</span><span class="ex-text">演绎论证与归纳论证的支持关系有何不同？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-19-ex3"><span class="ex-num">3</span><span class="ex-text">为什么说论证是一种社会性实践？请结合说服与反驳说明。</span></label>
+</div>
+<h3 id="sec-7"><span class="h-num">2</span>追问论证的有效性根据</h3>
+<p>怀疑一个论证，首先要问它是否有效。有效性是论证的形式条件：如果前提为真，结论是否必然为真？一个论证有效，并不意味着它的前提为真，也不意味着它的结论实际上被接受；它只意味着前提与结论之间存在一种逻辑上的支持关系。但这种支持关系从何而来，为什么某些推论是有效的，另一些不是？</p>
+<h4 id="sub-20"><span class="h-num">2.1</span>论证涉及的概念</h4>
+<p>论证涉及几个相互关联的概念：有效性、可靠性、蕴含、一致性和逻辑后承。有效性关心前提与结论之间的形式关系；可靠性则要求论证有效且前提为真；蕴含是命题之间的必然联系；一致性要求一组命题可以同时为真；逻辑后承则指结论可以由前提推出。这些概念各有不同的用途，不能互相替代。</p>
+<p>有效性并不等于真。一个有效的论证可以从假前提推出假结论，也可以从假前提推出真结论；它只保证“如果前提为真，则结论为真”。因此，当我们说一个论证有效时，我们并不是在断言它的结论已经成立，而是在断言它的推理形式没有问题。可靠性比有效性要求更多，它不仅要求形式正确，还要求前提可靠。</p>
+<p>论证还可以分为形式论证和非形式论证。形式论证的有效性可以通过符号和规则来检查；非形式论证则依赖于语言、语境和背景知识。非形式论证中的“支持”“反驳”“让步”等关系，往往不能被完全形式化；但它们仍然是论证的一部分，仍然需要接受怀疑的检验。</p>
+<p>论证中的概念还涉及“说服”与“证明”的区别。说服是心理学意义上的效果，证明是规范意义上的根据。一个论证可能说服人，却并不有效；也可能有效，却没有说服力。怀疑方法关心的是后者，即论证是否提供了接受结论的理由，而不是它是否产生了接受结论的心理效果。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-20-ex1"><span class="ex-num">1</span><span class="ex-text">区分有效性、可靠性、一致性与逻辑后承。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-20-ex2"><span class="ex-num">2</span><span class="ex-text">一个有效论证能否有假前提和真结论？请举例。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-20-ex3"><span class="ex-num">3</span><span class="ex-text">说服与证明的区别是什么？一个论证能否同时具备二者？</span></label>
+</div>
+<h4 id="sub-21"><span class="h-num">2.2</span>论证依赖的法则</h4>
+<p>论证依赖一定的法则。最基本的法则包括同一律、不矛盾律和排中律；推理规则包括肯定前件、否定后件、假言三段论、析取三段论等。这些法则和规则规定了命题之间可以如何过渡。没有它们，论证就无法区分有效与无效，也无法把前提与结论联系起来。</p>
+<p>逻辑法则不是对思维过程的描述，而是对思维结果的规范。一个人可以在心理上从一个信念跳到另一个信念，但如果这种跳跃不符合推理规则，它就不构成论证。逻辑法则告诉我们，哪些过渡是允许的，哪些过渡需要额外的理由。它们不是经验的概括，而是使推理成为可能的条件。</p>
+<p>逻辑法则也有其适用范围。经典逻辑、直觉主义逻辑、多值逻辑等不同的逻辑系统，对排中律、双重否定、蕴涵的理解各不相同。选择哪一种逻辑，取决于我们如何处理不确定性、构造性和矛盾。逻辑法则的多样性说明，有效性并不是一个完全固定不变的标准，而是随着形式系统的选择而变化。</p>
+<p>论证依赖的法则还包括语境规则。一个论证中的词义、指称和预设，必须在论证过程中保持相对稳定；如果同一个词在前提和结论中意义不同，论证就会犯偷换概念的毛病。语境规则不是形式逻辑的一部分，但它们是形式逻辑能够应用的前提。论证的有效性，因此既依赖于形式规则，也依赖于语言使用的稳定性。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-21-ex1"><span class="ex-num">1</span><span class="ex-text">列举三条基本逻辑法则或推理规则，并说明它们的作用。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-21-ex2"><span class="ex-num">2</span><span class="ex-text">逻辑法则是描述思维过程的规律，还是规范推理的规则？为什么？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-21-ex3"><span class="ex-num">3</span><span class="ex-text">不同逻辑系统对排中律或蕴涵有不同处理，这是否意味着有效性完全是相对的？</span></label>
+</div>
+<h4 id="sub-22"><span class="h-num">2.3</span>相关法则的根据</h4>
+<p>逻辑法则的根据是什么？一种回答是，它们自明，不需要进一步证明；另一种回答是，它们是约定，由语言共同体规定；还有一种回答是，它们是思想或世界结构的必然条件。这些回答各有困难：自明性可能只是心理习惯，约定可能无法解释逻辑的必然性，思想结构的假设又可能把逻辑法则实体化。</p>
+<p>逻辑法则不能被完全证明，因为任何证明都要使用逻辑。这种循环并不是缺陷，而是逻辑作为最基本规范的特征。我们可以用逻辑来检验逻辑，但检验只能在某一层次上进行；最终总有一些规则被用作检验的前提。哲学的任务不是消除这种循环，而是说明它为什么不可避免，以及它如何与实践相连。</p>
+<p>逻辑法则的根据还与真理有关。有效推理之所以被接受，是因为它保证从真前提得到真结论；这种保真性使推理成为可靠的知识工具。但保真性本身也需要说明：为什么某些形式能够保真，另一些不能？这个问题不能只靠经验回答，因为它涉及可能性的结构，而不是实际发生的推理。</p>
+<p>逻辑法则最终与实践相关。我们之所以需要逻辑，是因为我们要在共同的实践中协调判断、交换理由、纠正错误。逻辑的规范性不是从天上掉下来的，而是在语言和行动中形成的。它既约束我们的推理，也服务于我们的理解；怀疑对逻辑根据的追问，因此不能脱离对语言和实践的考察。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-22-ex1"><span class="ex-num">1</span><span class="ex-text">自明性、约定论与思想结构论分别如何解释逻辑法则的根据？各有什么困难？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-22-ex2"><span class="ex-num">2</span><span class="ex-text">为什么逻辑法则不能被完全证明？这种循环是否使逻辑失去根据？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-22-ex3"><span class="ex-num">3</span><span class="ex-text">逻辑的规范性如何与语言和实践相联系？请尝试说明。</span></label>
+</div>
+<h3 id="sec-8"><span class="h-num">3</span>追问论据的可靠性根据</h3>
+<p>论证的有效性只保证形式上的支持，不能保证前提为真。一个有效的论证如果建立在虚假的或不可靠的论据之上，仍然不能提供知识。因此，怀疑必须从论证的形式转向论据的内容：哪些命题被当作前提，这些前提凭什么被接受，它们所涉及的对象是否真实，它们作为关于对象的理解是否可靠。</p>
+<p>论据的可靠性不是绝对的。论据总是在一定的观察、记忆、证词和理论背景中被给出；它可能被后来的经验修正，也可能因为来源的不可靠而失去支持。怀疑方法要做的，不是要求论据达到不可能的确定性，而是要求论据的接受有理由、有来源、有可检验性，并且承认其可错性。</p>
+<h4 id="sub-23"><span class="h-num">3.1</span>论据涉及的对象</h4>
+<p>论据涉及的对象可以是事件、状态、文本、证词、实验结果或统计数据。它们本身并不是论据；只有当它们被用来支持某个命题时，它们才成为论据。一个事实可以支持一个结论，也可以与另一个结论无关；论据与论题之间需要一种解释关系，说明为什么这个事实能够增加那个命题的可信度。</p>
+<p>论据的对象有不同的存在方式。事件发生在时空中，文本由符号构成，证词来自他人的报告，实验结果依赖于仪器和程序。不同类型的对象，要求不同的可靠性标准。对于直接观察，我们关心观察条件；对于证词，我们关心说话者的可信度；对于文本，我们关心版本和解释；对于实验，我们关心设计和重复。论据的可靠性，因此不能用一个统一的标准来衡量。</p>
+<p>论据还可以分为直接论据和间接论据。直接论据与论题之间有较近的联系，间接论据则需要经过若干中间步骤。间接论据的可靠性，依赖于中间步骤的可靠性；一个看似有力的间接论据，可能因为某个隐藏的假设而失效。怀疑方法要追踪这种链条，直到找出最需要检验的环节。</p>
+<p>论据的对象也包括反例。一个反例可以否定一个全称命题，也可以限制一个理论的范围。反例的出现，不能简单地被当作例外排除；它要求我们重新考察命题的表述、条件的设定和例外的性质。论据的可靠性，不仅包括支持性证据，也包括对反例的诚实处理。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-23-ex1"><span class="ex-num">1</span><span class="ex-text">事件、文本、证词、实验结果在作为论据时，各自要求什么样的可靠性标准？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-23-ex2"><span class="ex-num">2</span><span class="ex-text">直接论据与间接论据有何区别？请用一个历史或科学例子说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-23-ex3"><span class="ex-num">3</span><span class="ex-text">反例在论证中起什么作用？能否把反例简单地当作例外排除？</span></label>
+</div>
+<h4 id="sub-24"><span class="h-num">3.2</span>论据作为关于对象的理解</h4>
+<p>论据并不是未经解释的“赤裸事实”。当我们把某个观察、文本或事件当作论据时，我们已经用概念对它进行了描述，已经把它放在某个理论框架之中。一个观察可以支持一个理论，也可以支持另一个理论；这取决于我们如何描述观察。论据因此总是关于对象的理解，而不是对象本身。</p>
+<p>这种理解包含背景假设。我们相信感官在正常情况下可靠，相信仪器经过校准，相信文献的传承没有严重篡改，相信证人的记忆大致准确。这些假设通常不被明确提出，但它们构成了论据可靠性的条件。当论据受到怀疑时，这些背景假设也会被牵动；有时，真正的问题不在于论据本身，而在于我们默认的背景。</p>
+<p>论据的理解还受到理论的影响。一个天文学家看到的“亮点”，在框架中可能被理解为恒星、行星或卫星；一个医生看到的“症状”，在诊断框架中可能被理解为某种疾病的征候。理论决定哪些特征被视为相关，哪些被视为噪声。但这并不意味着论据完全是主观的：理论必须接受观察的约束，观察也可以在理论之间作出区分。</p>
+<p>论据作为理解，还要求我们区分“证据”与“解释”。证据是被用来支持命题的材料，解释则说明为什么这些材料能够支持命题。仅有证据而没有解释，论据就只是并列的事实；仅有解释而没有证据，论据就只是假设。怀疑方法要求二者相互配合：解释必须能够指出证据的相关性，证据必须能够检验解释的可靠性。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-24-ex1"><span class="ex-num">1</span><span class="ex-text">为什么说论据不是“赤裸事实”？请结合观察的理论负荷说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-24-ex2"><span class="ex-num">2</span><span class="ex-text">一个论据依赖哪些通常不被明确说出的背景假设？请举例。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-24-ex3"><span class="ex-num">3</span><span class="ex-text">证据与解释有何区别？二者为何需要相互配合？</span></label>
+</div>
+<h4 id="sub-25"><span class="h-num">3.3</span>相关对象的真实性</h4>
+<p>论据的可靠性最终涉及对象的真实性。一个论据如果建立在不存在的事件或伪造的文本之上，它就不能支持任何结论。但“真实”本身是一个复杂的概念：我们可以说一个陈述是真的，也可以说一个对象是真实存在的；前者是命题的真值，后者是对象的实在性。怀疑方法必须区分这两个层面。</p>
+<p>关于对象的真实性，有实在论和反实在论的不同立场。实在论认为，对象的存在独立于我们的理解；反实在论则强调，对象的意义依赖于我们的概念框架和实践。怀疑并不需要在两者之间作出独断的选择；它只需要追问：在何种意义上，这个对象被认为是真实的？支持这一判断的理由是什么？这些理由是否充分？</p>
+<p>真实性还涉及可检验性。一个关于对象的陈述，如果无法通过任何可能的观察或实践来检验，那么它的真实性就缺乏根据。但可检验性不是简单的“必须立即被观察到”；它可以是间接的、长期的、理论依赖的。一个命题的可检验性，取决于我们是否知道在什么条件下它会被证伪或修改。</p>
+<p>真实性也包含可错性。任何关于对象的理解都可能出错；观察到的东西可能被仪器误差、记忆偏差或理论偏见所污染。承认可错性，不是放弃真实性，而是把真实性理解为一种可修正的追求。怀疑方法的作用，就是保持这种修正的可能，使论据不至于固化为教条。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-25-ex1"><span class="ex-num">1</span><span class="ex-text">陈述的真与对象的真实存在有何区别？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-25-ex2"><span class="ex-num">2</span><span class="ex-text">实在论与反实在论的分歧如何影响对论据可靠性的判断？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-25-ex3"><span class="ex-num">3</span><span class="ex-text">承认可错性是否会导致放弃真实性？请说明你的立场。</span></label>
+</div>
+<h3 id="sec-9"><span class="h-num">4</span>追问论题的意义根据</h3>
+<p>一个论证即使有效，论据也可靠，仍可能没有回答它应当回答的问题。论题是论证所要确立的命题，也是论证的目的。如果论题本身含混、空洞或与论证不相干，那么论证的形式和论据都不能保证它的成功。怀疑因此必须追问论题的意义：它到底想说什么，它要解决什么问题，它是否值得被提出。</p>
+<h4 id="sub-26"><span class="h-num">4.1</span>论题作为论证的目的</h4>
+<p>论题是论证的目的。一个论证总是为了支持或反驳某个命题；这个命题规定了论证的方向，也规定了什么算作相关的论据。没有明确的论题，论证就会失去焦点：它可以提出许多真命题，却不知道要证明什么；它可以反驳许多观点，却没有触及真正的问题。</p>
+<p>论题可以是一个事实命题，也可以是一个规范命题、一个概念命题或一个解释命题。不同类型的论题，要求不同的论证方式。事实命题需要经验证据，规范命题需要实践理由，概念命题需要澄清用法，解释命题需要说明现象。怀疑方法要根据论题的类型，选择合适的检验方式，而不是用同一种标准衡量一切。</p>
+<p>论题还包含一个问题的结构。一个论题通常是对某个问题的回答；要理解论题，就必须理解它试图回答的问题。问题规定了论题的范围、前提和可能的答案。一个论题如果与问题不相干，即使它本身为真，也不能构成回答。怀疑因此要追问：这个问题是什么？论题是否真正回答了它？</p>
+<p>论题的目的还涉及论证的受众和用途。一个论题可能是为了说服对手，可能是为了澄清概念，可能是为了指导实践。不同的目的，对论证的完整性和严格性有不同的要求。怀疑不能脱离目的来评价论题；但它也不能让目的掩盖论题的含混。论题的目的必须与论题的内容相一致，否则论证就会变成修辞。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-26-ex1"><span class="ex-num">1</span><span class="ex-text">论题与论证问题之间是什么关系？一个真命题为何可能没有回答论题？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-26-ex2"><span class="ex-num">2</span><span class="ex-text">事实命题、规范命题、概念命题与解释命题各需要什么样的论证方式？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-26-ex3"><span class="ex-num">3</span><span class="ex-text">论证的受众和用途如何影响论题的制定？会不会因此牺牲论题的严格性？</span></label>
+</div>
+<h4 id="sub-27"><span class="h-num">4.2</span>与目的相悖的论证</h4>
+<p>有些论证在形式上是有效的，却与自己的目的相悖。它们可能证明了一个与论题相反的结论，可能使用了一个会取消自身前提的方法，也可能在反驳对手时同时削弱了自己的立场。这类论证即使每一步都正确，也不能完成它声称要完成的任务。</p>
+<p>最明显的自相矛盾是否定自身可表达性的论证。例如，一个人断言“一切语言都无法表达真理”，这个断言本身就在用语言表达一个关于真理的主张；如果它成立，它自己也就不能被表达。类似的还有“没有任何命题可以被证明”“一切论证都是无效的”等。它们的问题不在于论据不足，而在于内容与行为之间存在冲突。</p>
+<p>还有一种与目的相悖的情况，是论证的前提预设了论题所要否定的东西。一个论证如果必须依靠某个前提才能成立，而这个前提正是它要反对的，那么它就陷入了循环。循环论证不一定形式上无效，但它不能为结论提供独立支持；它只是把结论换了一种说法重新提出来。</p>
+<p>与目的相悖的论证还可能因为不相干而失败。论证可能证明了一个真命题，但这个命题与论题没有关系；它可能反驳了对手的一个弱版本，却没有触及强版本；它可能回答了另一个问题，却错过了眼前的问题。相关性不是形式逻辑的要求，却是论证作为实践的要求。一个论证如果与目的不相干，就无法完成它的任务。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-27-ex1"><span class="ex-num">1</span><span class="ex-text">什么样的论证属于“与目的相悖”？请举出两个例子。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-27-ex2"><span class="ex-num">2</span><span class="ex-text">分析“一切语言都无法表达真理”这一断言的自反结构。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-27-ex3"><span class="ex-num">3</span><span class="ex-text">循环论证为何不能为结论提供独立支持？它与不相干论证有何不同？</span></label>
+</div>
+<h4 id="sub-28"><span class="h-num">4.3</span>与反题相容的论证</h4>
+<p>一个论证支持论题，并不等于它排除了反题。逻辑上的支持可以是单向的：前提为真时结论为真，但结论为真时前提未必为真。一个论证可能说明“如果 A 则 B”，却不能说明“如果 B 则 A”；它可能为论题提供了一种解释，却没有排除另一种解释。这样的论证与反题相容，因此不足以确立论题的唯一性。</p>
+<p>与反题相容的论证，常见于证据不足或概念含混的情况。若干不同的理论可以解释同一组证据；若干不同的价值立场可以接受同一组事实；若干不同的定义可以使同一个断言都为真。这时，论证的可靠性并不能决定论题的真假，因为反题同样能够利用这些前提。怀疑方法要追问：论题是否比反题更有根据？论证是否提供了排除反题的理由？</p>
+<p>排除反题需要额外的论证。我们不仅要说明论题能够解释证据，还要说明反题不能解释，或者解释得更差。这要求比较不同解释的简单性、一致性、预测能力和实践后果。怀疑不能仅仅满足于“论题与证据相容”，还要追问“反题是否同样相容”。否则，论证就只是为论题提供了一个可能性，而不是确立。</p>
+<p>与反题相容的论证还提醒我们注意“不充分决定”的问题。有限的经验材料往往无法在多个理论之间作出唯一选择；理论的选择还依赖于研究纲领、背景知识和实践目的。承认这种不充分决定，并不意味着一切理论都同样好，而是要求我们明确比较的标准和取舍的理由。怀疑方法的最后一步，是把论题放回它所处的选择空间之中。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-28-ex1"><span class="ex-num">1</span><span class="ex-text">为什么一个支持论题的论证可能并不排除反题？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-28-ex2"><span class="ex-num">2</span><span class="ex-text">请用一个科学或哲学例子说明“不充分决定”。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-28-ex3"><span class="ex-num">3</span><span class="ex-text">排除反题需要哪些额外论证？能否给出一个比较标准？</span></label>
+</div>
+</section>
+<section class="part">
+<div class="part-kicker">PART 03</div>
+<h2 id="part-3">一般批判方法</h2>
+<h3 id="sec-10"><span class="h-num">1</span>批判与判断</h3>
+<p>怀疑方法检查了论证、论据和论题，但它主要停留在“是否成立”的层面。批判方法进一步追问：这些判断赖以成立的根据是什么，它们适用于什么范围，它们自身是否经得起同样的审查。批判不是简单的否定，也不是对错误的指责；它是对判断的条件、界限和合法性的系统考察。</p>
+<p>批判与怀疑相互关联，但重点不同。怀疑使判断悬置，批判则使判断的根据显明；怀疑可能止于不作判断，批判则要求说明为什么可以判断、在什么条件下可以判断。批判总是包含某种肯定：它肯定某些条件是判断所必需的，肯定某些界限是理性必须承认的。没有这种肯定，批判就会退化为虚无。</p>
+<h4 id="sub-29"><span class="h-num">1.1</span>批判作为对根据的审查</h4>
+<p>批判首先是对根据的审查。一个判断不仅需要内容，还需要理由；批判要问：这个理由是否充分，它是否真正支持该判断，它是否依赖于未经检验的前提。审查根据，并不是从外部寻找一个更高的标准，而是把判断内部隐含的条件揭示出来，使它们能够被检验。</p>
+<p>批判不同于评价。评价是按照既定标准对对象作出判断，批判则要考察标准本身是否合理、是否适用。一个评价可以说“这个论证不充分”，批判则要进一步问：“什么样的论证才算充分？这个标准从何而来？它是否适用于当前的问题？”批判因此总是带有反思性：它不仅审查对象，也审查审查对象的方式。</p>
+<p>批判也不同于否定。否定只要求指出一个判断为假，批判则要说明它为什么为假、在什么意义上为假、它的真假依赖于哪些条件。一个判断可能在某个范围内有效，在另一个范围内失效；批判的任务是划定这个范围，而不是简单地把整个判断抛弃。批判因此常常是区分性的：它把笼统的否定转化为有条件的肯定。</p>
+<p>批判的根据审查最终涉及合法性问题。一个判断不仅要有理由，还要有权利提出；它不仅要符合事实，还要符合概念使用的规则。批判要问：这个判断凭什么要求普遍性？它是否越出了自己的权限？它是否把局部的、历史的、文化的条件当成了普遍必然的条件？这些问题使批判从逻辑分析走向对理性界限的考察。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-29-ex1"><span class="ex-num">1</span><span class="ex-text">批判与评价有何区别？为什么批判必须审查标准本身？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-29-ex2"><span class="ex-num">2</span><span class="ex-text">批判为何不简单等同于否定？请结合“有条件的肯定”说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-29-ex3"><span class="ex-num">3</span><span class="ex-text">一个判断的“合法性”指什么？它与真假有何不同？</span></label>
+</div>
+<h4 id="sub-30"><span class="h-num">1.2</span>批判的对象与界限</h4>
+<p>批判的对象可以是命题、概念、论证、理论、制度、文本或实践。不同的对象要求不同的批判方式：对命题的批判检查其真假和根据，对概念的批判检查其用法和界限，对制度的批判检查其正当性和后果。批判的对象越复杂，批判就越需要多层次的考察。</p>
+<p>批判必须有自己的界限。批判不能同时批判一切，因为任何批判都要使用某些概念、标准和背景知识；如果这些条件也被同时取消，批判就无法进行。批判的界限不是任意的限制，而是由批判的对象和方法共同规定的。承认界限，不是放弃批判，而是使批判保持清醒。</p>
+<p>批判的界限还与对象的独立性有关。批判不是把对象化约为批判者的立场，也不是用自己的框架去吞并对象。对象有自己的结构和逻辑，批判必须首先理解对象，然后才能指出它的根据和限度。一个不理解对象的批判，往往只是把对象改写成自己容易反驳的样子。</p>
+<p>批判的界限也包含自我限制。批判在指出对象的界限时，也要指出自己的界限：它使用的标准是否也具有历史性？它的普遍性要求是否过高？它是否把某一种批判方式当成了唯一的批判方式？批判如果忘记自己的界限，就会变成新的独断。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-30-ex1"><span class="ex-num">1</span><span class="ex-text">批判的对象可以是哪些？不同对象要求哪些不同的批判方式？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-30-ex2"><span class="ex-num">2</span><span class="ex-text">为什么批判不能同时批判一切？承认批判的界限是否等于放弃批判？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-30-ex3"><span class="ex-num">3</span><span class="ex-text">批判为何要首先理解对象的独立性？请举一个“把对象改写后加以反驳”的例子。</span></label>
+</div>
+<h4 id="sub-31"><span class="h-num">1.3</span>批判与怀疑的区别</h4>
+<p>怀疑与批判都要求根据，但怀疑主要针对判断的成立，批判主要针对判断的条件。怀疑问：“这个判断是真的吗？”批判问：“这个判断在什么条件下才有意义，它的合法性从哪里来？”怀疑可以停留在悬置，批判则必须进一步说明条件。</p>
+<p>怀疑可能导向不可知论，批判则可能导向界限意识。不可知论说“我们无法知道”，批判则说“我们只能在某些条件下知道，超过这些条件就不能知道”。前者是否定认识，后者是规定认识的范围。批判不否认知识，它要求知识对自己的条件保持自觉。</p>
+<p>批判也不同于单纯的否定性怀疑。怀疑可以是否定性的，它使一切判断都失去确定性；批判则可以是建设性的，它通过澄清条件而使某些判断获得更牢固的基础。批判保留怀疑的警觉，但不把怀疑本身当作目的；它要在怀疑之后重新建立有根据的判断。</p>
+<p>怀疑和批判在方法上相互补充。没有怀疑，批判容易变成教条式的指责；没有批判，怀疑容易变成无止境的悬置。怀疑使批判保持开放，批判使怀疑获得方向。一般哲学方法把二者分开，是为了看清它们各自的功能；在实际的思考中，它们往往交织在一起。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-31-ex1"><span class="ex-num">1</span><span class="ex-text">怀疑与批判各自追问什么？请用“这个判断是真的吗”和“它凭什么有效”对照说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-31-ex2"><span class="ex-num">2</span><span class="ex-text">不可知论与界限意识有何区别？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-31-ex3"><span class="ex-num">3</span><span class="ex-text">没有怀疑的批判和没有批判的怀疑各会陷入什么困境？</span></label>
+</div>
+<h3 id="sec-11"><span class="h-num">2</span>追问批判的根据</h3>
+<p>批判本身也需要根据。一个批判如果不说明自己的前提，不说明自己的标准，就会变成任意的否定。批判者不能只要求对象有根据，也必须要求自己有根据；不能只审查对象的界限，也必须审查自己的界限。追问批判的根据，就是让批判接受它自己所要求的检验。</p>
+<h4 id="sub-32"><span class="h-num">2.1</span>批判所依赖的前提</h4>
+<p>批判总是依赖某些前提。它可能依赖真理的要求，依赖一致性、证据、自由、解放或共识；它可能依赖某种关于人和社会的理解，依赖某种历史判断。这些前提不一定被明确说出，但它们决定了批判的方向和力量。一个批判如果不在这些前提上有所自觉，就容易把自己的立场当作中立的标准。</p>
+<p>批判所依赖的前提有不同的来源。有些前提来自语言和逻辑，例如不矛盾律和可理解性；有些前提来自实践，例如对自由、尊严和幸福的追求；有些前提来自具体的理论传统，例如对权力、结构和历史的分析。不同来源的前提，具有不同的普遍性和可修正性。批判不能把所有的前提都当成不可动摇的公理。</p>
+<p>批判的前提也可能是相互冲突的。一个批判可能同时依赖自由和平等，当二者发生冲突时，批判就需要说明如何权衡；一个批判可能同时依赖普遍理性和历史文化，当二者不一致时，批判就需要说明自己的立场。批判的根据不是一套无矛盾的公理，而是一个需要不断协调的结构。</p>
+<p>批判的前提最终要接受实践和历史的检验。一个批判所依赖的标准，如果无法在实践中被他人接受，无法在历史中被修正，就可能只是批判者的偏好。但这并不意味着批判必须迎合多数；它也意味着批判要能够说明自己的前提为什么值得接受，以及如何面对反对意见。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-32-ex1"><span class="ex-num">1</span><span class="ex-text">批判通常依赖哪些前提？请列举并说明其来源。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-32-ex2"><span class="ex-num">2</span><span class="ex-text">当自由与平等、普遍理性与历史文化发生冲突时，批判如何权衡？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-32-ex3"><span class="ex-num">3</span><span class="ex-text">批判的前提为何最终要接受实践和历史的检验？这是否会使其失去普遍性？</span></label>
+</div>
+<h4 id="sub-33"><span class="h-num">2.2</span>批判的自我指涉</h4>
+<p>批判如果声称自己是普遍的，就必须能够应用于自身。一个批判理论的批判标准，是否能用来检验这个理论本身？一个批判者的立场，是否也受到他所批判的那些条件的限制？这种自我指涉，是批判无法回避的问题。</p>
+<p>自我指涉并不必然导致自相矛盾。一个批判可以区分对象层次和元层次：它可以在一个层次上批判某种判断，在另一个层次上说明自己的条件。但这种区分不是任意的，它需要说明为什么自己的层次可以免于对象层次的问题。如果批判者把自己的立场置于批判之外，他就犯了独断的毛病。</p>
+<p>自我指涉有时会暴露批判的盲点。一个批判者可能批判他人的意识形态，却没有意识到自己的批判也依赖某种意识形态；他可能批判他人的权力，却没有反思自己的批判所依赖的权力。自我指涉要求批判者把自己的位置也当作对象，把自己的前提也当作可检验的命题。</p>
+<p>自我指涉也不是无休止的倒退。批判不能永远停留在“批判批判”的层次，否则它无法给出任何实质的判断。自我指涉的目的是使批判保持诚实，而不是使批判瘫痪。批判者需要在自我反思和实质判断之间找到平衡：既承认自己的条件，又能够在一个层次上作出有根据的批判。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-33-ex1"><span class="ex-num">1</span><span class="ex-text">为什么一个宣称普遍的批判理论必须能够应用于自身？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-33-ex2"><span class="ex-num">2</span><span class="ex-text">自我指涉是否必然导致自相矛盾？对象层次与元层次的区分如何起作用？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-33-ex3"><span class="ex-num">3</span><span class="ex-text">批判者把自己的立场置于批判之外会带来什么问题？请举例。</span></label>
+</div>
+<h4 id="sub-34"><span class="h-num">2.3</span>批判的循环与超越</h4>
+<p>批判总是在一个解释循环中进行。我们总是从某些前提出发理解对象，对象又反过来改变我们的前提。这种循环不是恶性的，而是理解的条件。批判不能站在所有传统之外，它只能在传统内部进行；但传统内部也可能产生对传统的批判。批判的超越，不是离开传统，而是通过传统内部的张力，达到新的理解。</p>
+<p>批判的循环也出现在标准和对象之间。我们用一个标准批判对象，对象又可能显示这个标准的不充分。批判因此需要不断调整标准，而不是把一个固定的标准应用于一切。调整标准的过程，就是批判的自我修正；它使批判不只是应用规则，而是参与规则的形成。</p>
+<p>批判的超越还意味着从理论走向实践。批判如果只停留在概念分析，可能无法改变它所批判的对象；批判如果只停留在否定，可能无法提出替代的方案。批判的超越，要求批判者在揭示根据和界限之后，说明如何行动。但批判不能替实践作决定；它只能为实践提供更清楚的自我理解。</p>
+<p>批判的循环与超越，最终指向一种开放的态度。批判者不把自己的结论当作最终真理，也不把自己的方法当作唯一方法；他愿意在新的经验、新的论据和新的实践中修正自己。这种开放不是相对主义，而是对自己的有限性的承认。批判的力量，正来自这种承认。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-34-ex1"><span class="ex-num">1</span><span class="ex-text">解释批判中的解释循环：为什么批判不能站在所有传统之外？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-34-ex2"><span class="ex-num">2</span><span class="ex-text">批判标准的调整如何使批判成为自我修正的过程？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-34-ex3"><span class="ex-num">3</span><span class="ex-text">批判从理论走向实践是否意味着放弃批判的独立性？为什么？</span></label>
+</div>
+<h3 id="sec-12"><span class="h-num">3</span>追问批判的标准</h3>
+<p>批判需要标准，否则它就无法区分有根据的批判和任意的指责。但标准本身也需要被批判：它从哪里来，它是否适用于当前的对象，它是否会排斥其他合理的批判方式？追问批判的标准，就是考察标准的来源、种类和限度。</p>
+<h4 id="sub-35"><span class="h-num">3.1</span>一致性标准</h4>
+<p>一致性是批判最基本的标准。一个判断、一个理论或一个实践，如果内部包含矛盾，它就无法同时成立；如果一个批判使用了互相冲突的前提，它就无法自洽。一致性要求命题之间不互相否定，也要求判断与判断所依赖的规则之间不发生冲突。</p>
+<p>一致性有形式的一致性和实质的一致性。形式的一致性只要求命题之间不矛盾；实质的一致性则要求命题与经验、实践或更广泛的信念系统相协调。一个理论可以在形式上一致，却在实质上与经验冲突；也可以实质上有用，却包含局部的矛盾。批判需要区分这两种一致性，并说明哪一种在当前问题上更为重要。</p>
+<p>一致性是必要的，但不是充分的。一个自洽的理论仍然可能是假的；一个自洽的批判仍然可能基于错误的前提。一致性不能保证真实，它只能排除某些明显的失败。批判如果只追求一致性，就容易把自洽当作真理，把体系内部的和谐当作对世界的把握。</p>
+<p>一致性也不能被绝对化。有时，经验中出现矛盾，恰恰提示我们需要修正概念或扩展框架；有时，实践中的冲突，恰恰提示我们需要重新理解规范。批判不能因为某个判断暂时不一致就立即抛弃它，也不能因为某个理论暂时自洽就停止检验。一致性是一个工作标准，而不是最终标准。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-35-ex1"><span class="ex-num">1</span><span class="ex-text">形式一致性与实质一致性有何区别？请各举一例。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-35-ex2"><span class="ex-num">2</span><span class="ex-text">一个自洽的理论仍然可能是假的。这是否降低了一致性标准的价值？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-35-ex3"><span class="ex-num">3</span><span class="ex-text">当经验中出现矛盾时，为什么不应当立即抛弃理论？请结合概念修正说明。</span></label>
+</div>
+<h4 id="sub-36"><span class="h-num">3.2</span>完备性标准</h4>
+<p>完备性要求一个理论或批判能够覆盖相关领域的全部重要情况。一个理论如果只能解释部分现象，就会留下未解释的剩余；一个批判如果只触及对象的一部分，就可能把局部的结论当成普遍的结论。完备性因此是批判的另一个重要标准。</p>
+<p>完备性有不同的层次。一个理论可以在某个范围内完备，在更大的范围内不完备；一个批判可以覆盖某类论证，却不能覆盖另一类论证。完备性不是要求无所不包，而是要求说明自己的适用范围，并承认范围之外的剩余。一个诚实的理论，往往比一个号称完备的理论更有价值。</p>
+<p>完备性也涉及闭合性。一个理论如果包含自己的否定，或者无法处理自己所产生的反例，就可能在完备性上失败。一个批判如果只能指出对象的缺陷，却不能说明对象为什么能够存在，也可能不是完备的批判。完备性要求批判不仅看到否定，也看到否定所依赖的肯定。</p>
+<p>完备性不是越强越好。追求过度的完备，可能导致理论用人为的假设填补空白，或者用抽象的统一掩盖具体的差异。批判应当在完备性和开放性之间保持平衡：它要覆盖重要的情况，也要承认未知和例外。一个完备的理论不是没有问题的理论，而是能够说明自己问题所在的理论。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-36-ex1"><span class="ex-num">1</span><span class="ex-text">完备性要求理论覆盖什么？它与“无所不包”有何区别？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-36-ex2"><span class="ex-num">2</span><span class="ex-text">一个理论如果无法处理自己产生的反例，会在何种意义上不完备？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-36-ex3"><span class="ex-num">3</span><span class="ex-text">追求完备性可能带来哪些代价？请结合人为假设或抽象统一说明。</span></label>
+</div>
+<h4 id="sub-37"><span class="h-num">3.3</span>有效性标准</h4>
+<p>有效性是批判的实践标准。一个批判如果能够改变人们的理解、推动实践、解决问题，它就是有效的；如果它只是在概念上自洽，却对实践没有影响，它的有效性就值得怀疑。有效性把批判从理论内部引向实践世界。</p>
+<p>有效性不等于成功。一个批判可能在短期内没有产生效果，却在长期改变了人们的思考；一个批判可能表面上成功，却只是迎合了已有的偏见。有效性需要从多个维度来衡量：它是否揭示了对象的根据，是否提供了替代的方案，是否能够在公共讨论中被检验，是否经得起时间的考验。</p>
+<p>有效性也涉及批判的接受条件。一个批判如果无法被对象理解，无法被共同体讨论，它就很难产生效果。批判的语言、形式和制度条件，都会影响它的有效性。批判不能只追求真理，还要考虑如何被听到、如何被理解、如何被实践。但这不意味着批判可以迎合受众；它需要在清晰和深刻之间找到平衡。</p>
+<p>有效性标准本身也需要批判。谁来判断有效？以什么标准判断？短期的效果还是长期的效果？这些问题表明，有效性不是批判的唯一标准，也不能代替一致性、完备性和真实性。批判需要在多种标准之间进行权衡，而不是把某一种标准绝对化。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-37-ex1"><span class="ex-num">1</span><span class="ex-text">批判的有效性是否等同于成功？请区分短期效果与长期效果。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-37-ex2"><span class="ex-num">2</span><span class="ex-text">批判的接受条件（语言、形式、制度）如何影响其有效性？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-37-ex3"><span class="ex-num">3</span><span class="ex-text">谁有权判断一个批判是否有效？有效性标准本身是否需要批判？</span></label>
+</div>
+<h3 id="sec-13"><span class="h-num">4</span>批判的限度与转向</h3>
+<p>批判有力量，也有界限。它不能批判一切，因为批判本身需要条件；它不能站在历史之外，因为批判者总是历史的存在者；它不能只停留在理论，因为批判最终要面对实践。承认这些界限，不是削弱批判，而是使批判更为诚实。</p>
+<h4 id="sub-38"><span class="h-num">4.1</span>不可批判者</h4>
+<p>有些东西不能被完全批判，因为它们构成了批判的条件。语言、理性、实践、身体和传统，都是批判得以进行的背景。我们可以批判某一种语言用法、某一种理性形式、某一种实践制度，但不能同时取消一切语言、一切理性、一切实践；否则批判就无法表达。</p>
+<p>不可批判者不等于不可知者。它不是隐藏在现象背后的神秘实体，而是批判的结构性前提。我们可以在批判中把它们主题化，但不能把它们完全对象化。它们像地平线一样，随着我们的前进而移动；我们总能更清楚地看到它们，却不能在同一个层次上把它们当作对象。</p>
+<p>不可批判者也包括批判者的有限性。批判者有自己的历史、利益、情感和盲点；他不可能站在一个纯粹中立的点上。批判的诚实，不在于否认这些限制，而在于把它们纳入批判的视野。一个承认自己有限的批判，比一个自称无限的批判更可靠。</p>
+<p>承认不可批判者，并不意味着停止批判。它只意味着批判要区分层次：哪些东西可以在当前框架内被检验，哪些东西是当前框架的条件；哪些东西可以被改变，哪些东西只能在实践中慢慢转化。批判的限度，正是批判的自我理解。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-38-ex1"><span class="ex-num">1</span><span class="ex-text">语言、理性、实践、身体和传统为何构成了批判的条件？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-38-ex2"><span class="ex-num">2</span><span class="ex-text">“不可批判者”是否等于“不可知者”？请说明其区别。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-38-ex3"><span class="ex-num">3</span><span class="ex-text">承认不可批判者之后，批判还能在哪些层次上继续进行？</span></label>
+</div>
+<h4 id="sub-39"><span class="h-num">4.2</span>批判的历史性</h4>
+<p>批判总是历史的。批判者使用历史中形成的概念，面对历史中产生的问题，依赖历史中积累的经验。没有一种批判可以完全脱离它的时代；即使它声称普遍有效，它也必须在历史中被接受、被修改、被超越。</p>
+<p>历史性不等于相对主义。批判的条件是历史的，但批判所追求的有效性可以超越当下的处境。一个批判可能在它自己的时代不被理解，却在后来被证明有道理；一个批判可能在当下有效，却在历史中暴露出局限。历史性要求我们同时看到批判的处境性和超越性。</p>
+<p>批判的历史性还意味着批判会改变自己的对象。批判不仅描述对象，也参与对象的历史；它可能唤起新的意识，推动新的实践，从而改变它所批判的条件。批判因此不是对固定对象的旁观，而是对象历史的一部分。批判者在批判时，也在改变自己。</p>
+<p>批判的历史性最终要求一种历史意识。批判者要理解自己所处的时代，理解概念的来源，理解实践的限制；他不能把自己的立场当作永恒的标准，也不能因为历史性就放弃判断。历史意识使批判既谦逊又坚定：谦逊是因为承认有限，坚定是因为仍然能够在有限中作出有根据的判断。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-39-ex1"><span class="ex-num">1</span><span class="ex-text">批判的历史性是否导致相对主义？请说明你的理由。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-39-ex2"><span class="ex-num">2</span><span class="ex-text">一个批判如何在它所处的时代不被理解，却在后来被证明有道理？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-39-ex3"><span class="ex-num">3</span><span class="ex-text">批判参与改变自己的对象，这对批判者的自我理解提出了什么要求？</span></label>
+</div>
+<h4 id="sub-40"><span class="h-num">4.3</span>从批判到实践</h4>
+<p>批判不能停留在揭示根据和界限。如果批判只说明对象为什么有问题，却不说明如何改变，它就仍然是理论的活动。批判的转向，是从对条件的审查走向对条件的改变；是从解释世界走向实践。</p>
+<p>批判与实践的关系不是简单的应用。批判可以为实践提供方向，但实践也会反过来检验批判。一个批判如果无法在实践中被检验，它就可能只是概念的游戏；一个实践如果缺乏批判，它就可能重复旧的错误。批判和实践需要在相互修正中前进。</p>
+<p>批判的转向也意味着从否定走向建设。批判不仅要指出对象的缺陷，还要说明替代的可能；不仅要揭示权力的运作，还要思考如何建立更合理的制度。建设不是放弃批判，而是把批判的成果转化为实践的形式。没有建设的批判，容易变成无休止的否定；没有批判的建设，容易变成盲目的行动。</p>
+<p>批判的实践转向，最终要把方法交给行动者。批判者不能代替行动者作决定，也不能把自己的批判当作唯一的答案；他只能提供更清楚地理解处境的方式，让行动者能够在实践中作出自己的判断。一般批判方法的终点，不是一套新的教条，而是行动者对自身条件的自觉。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-40-ex1"><span class="ex-num">1</span><span class="ex-text">为什么批判不能只停留在揭示根据和界限？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-40-ex2"><span class="ex-num">2</span><span class="ex-text">批判与实践如何在相互修正中前进？请举一个例子。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-40-ex3"><span class="ex-num">3</span><span class="ex-text">批判的实践转向如何避免“无休止的否定”或“盲目的行动”？</span></label>
+</div>
+</section>
+<section class="part">
+<div class="part-kicker">PART 04</div>
+<h2 id="part-4">一般实践方法</h2>
+<h3 id="sec-14"><span class="h-num">1</span>实践与目的</h3>
+<p>理解、怀疑和批判都还停留在认识与反思的层面。实践方法则要说明：认识如何转化为行动，意志如何实现自身，目的如何通过手段成为现实。实践不是理论的对立面，而是理论最终要进入的领域；也不是盲目的行动，而是有目的、有规则、能够被反思的活动。</p>
+<p>实践方法从目的开始。一个行动之所以是实践，不是因为它改变了外部世界，而是因为它按照某种表象改变了世界。目的使行动具有方向，手段使目的具有可行性，实践则是目的与手段的统一。以下先讨论实践作为意志的实现，再讨论目的的表象以及手段与目的的关系。</p>
+<h4 id="sub-41"><span class="h-num">1.1</span>实践作为意志的实现</h4>
+<p>实践是意志的实现。意志把某个目的表象给自己，并按照这个表象选择行动；实践则是这一表象在外部的实现。没有意志，行动只是事件；没有实践，意志只是内心的意图。实践使意志从内在的规定过渡到外在的现实。</p>
+<p>实践不等于生产。生产是把材料加工成产品，实践则包括生产、交往、政治、艺术和道德行动。生产强调对象的改变，实践还强调行动者的自我改变；生产可以按照技术规则进行，实践还必须回答目的本身是否值得追求。实践因此不仅是工具性的活动，也是自我规定的活动。</p>
+<p>实践也不等于单纯的行为。行为可以是习惯、反射或无意的动作；实践则要求行动者知道自己做什么，并能够为自己的行动提供理由。实践总是包含某种理解：行动者理解自己的目的，理解手段的作用，理解行动所处的规则和处境。没有理解，实践就无法被称为实践。</p>
+<p>实践作为意志的实现，同时是意志的限制。行动会遇到外部条件的抵抗，会遇到他人的反对，会遇到自身能力的有限。意志不能任意地实现自己；它必须在实践中调整目的、选择手段、接受失败。实践因此不是意志的无限扩张，而是意志在有限条件下的自我实现。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-41-ex1"><span class="ex-num">1</span><span class="ex-text">实践、生产与单纯行为有何区别？请分别举例。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-41-ex2"><span class="ex-num">2</span><span class="ex-text">为什么说实践同时是意志的实现与意志的限制？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-41-ex3"><span class="ex-num">3</span><span class="ex-text">一个不理解自己目的和手段的行动者，能否被称为在“实践”？为什么？</span></label>
+</div>
+<h4 id="sub-42"><span class="h-num">1.2</span>目的的表象</h4>
+<p>目的是对将要实现的状态的表象。它指向未来，包含行动者想要达到的结果。目的不是单纯的愿望，愿望可以停留在想象中；目的则要求行动，要求行动者把某个尚未存在的状态当作行动的方向。目的使实践具有时间性：它从当下出发，指向未来，并通过行动把未来带入现在。</p>
+<p>目的可以是具体的，也可以是抽象的。具体的目的指向某个可描述的结果，例如“修好这座桥”；抽象的目的指向某种价值或状态，例如“实现正义”或“过一种有尊严的生活”。抽象目的需要具体化，才能指导行动；具体目的也需要被纳入更大的目的，才能被评价。目的的结构因此是多层次的。</p>
+<p>目的也包含对行动者的要求。一个目的不仅说明“要什么”，还说明“由谁来实现”“在什么条件下实现”“按照什么规则实现”。目的不是外部强加给行动的标签，而是行动者对自己行动的规定。目的的内容越清楚，行动就越容易协调；目的越含混，行动就越容易被手段所支配。</p>
+<p>目的还必须接受批判。一个目的可能是不可实现的，可能是自相矛盾的，可能是以损害他人为代价的。实践方法不能只问“如何实现目的”，还要问“这个目的是否值得追求”。目的的表象因此不仅是技术问题，也是规范问题；它把实践与批判联系起来。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-42-ex1"><span class="ex-num">1</span><span class="ex-text">目的与愿望有何区别？目的如何使实践具有时间性？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-42-ex2"><span class="ex-num">2</span><span class="ex-text">具体目的与抽象目的如何相互联系？抽象目的为何需要具体化？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-42-ex3"><span class="ex-num">3</span><span class="ex-text">一个目的如果不可实现或自相矛盾，实践者应当如何对待它？</span></label>
+</div>
+<h4 id="sub-43"><span class="h-num">1.3</span>手段与目的</h4>
+<p>手段是实现目的的中介。手段可以是工具、方法、制度，也可以是他人的行动。目的通过手段与外部世界发生联系；没有手段，目的只是愿望。手段的选择使目的获得可行性，也使目的受到限制：并非所有目的都能通过现有手段实现，并非所有手段都与目的相称。</p>
+<p>手段与目的的关系不是外在的。手段不仅服务于目的，也改变目的；一个手段的选择可能使原本的目的变得不再重要，也可能产生新的目的。技术手段尤其如此：它扩大了行动的可能性，也改变了行动者对自己和世界的理解。手段因此不能被当作完全中立的工具。</p>
+<p>手段的合理性包括效率和正当性两个方面。效率关心以最小的成本实现目的；正当性关心手段是否符合规则、是否尊重他人、是否产生不可接受的后果。一个手段可能非常有效，却不正当；一个手段可能正当，却不足以实现目的。实践方法要求同时考虑这两个方面，而不能用效率取代正当性。</p>
+<p>手段与目的的关系还涉及未预期的后果。行动总是产生超出预期的后果；这些后果可能反过来改变目的，也可能使手段失效。实践者不能只计算预期的结果，还要为意外的后果负责。承认后果的开放性，不是放弃目的，而是使目的保持可修正。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-43-ex1"><span class="ex-num">1</span><span class="ex-text">为什么说手段不是完全中立的？请结合技术手段说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-43-ex2"><span class="ex-num">2</span><span class="ex-text">手段的效率与正当性发生冲突时，应当如何权衡？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-43-ex3"><span class="ex-num">3</span><span class="ex-text">未预期的后果如何反过来改变目的？实践者应如何面对这种开放性？</span></label>
+</div>
+<h3 id="sec-15"><span class="h-num">2</span>实践的主体与客体</h3>
+<p>实践总是由某个主体针对某个客体进行的活动。主体不是抽象的自我，而是有身体、历史和社会关系的人；客体不是被动的材料，而是具有自身结构和抵抗的世界。实践方法要说明主体如何行动，客体如何限制行动，以及主体之间如何协调。</p>
+<h4 id="sub-44"><span class="h-num">2.1</span>实践的主体</h4>
+<p>实践的主体是能够行动、能够承担责任的行动者。主体可以是个人，也可以是集体；可以是组织，也可以是制度中的人。主体性不仅在于有意识，还在于能够按照目的选择行动，能够在行动中反思自己，能够对自己的行动负责。</p>
+<p>主体总是处境中的主体。他受到身体、历史、文化和制度的限制；他的目的、手段和判断都带有处境的烙印。但处境并不完全决定主体；主体可以在处境中作出选择，可以在实践中改变自己的处境。主体性因此不是脱离条件的自由，而是在条件中的自我规定。</p>
+<p>主体也是社会性的。个人的行动总是在与他人的关系中发生；他使用他人创造的语言、工具和制度，他的目的也受到他人的影响。主体间的关系可以是合作、竞争、支配或承认。实践方法不能只从孤立的个人出发，还要说明主体如何在关系中被构成，如何在关系中获得自由。</p>
+<p>主体也有其有限性和脆弱性。行动者可能犯错，可能被欲望和恐惧支配，可能受到权力的压迫。实践方法不能把主体理想化为完全理性的存在；它要承认主体的有限性，并为这种有限性留下修正和教育的空间。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-44-ex1"><span class="ex-num">1</span><span class="ex-text">实践的主体为何既是个人又是社会的？请说明主体性的双重结构。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-44-ex2"><span class="ex-num">2</span><span class="ex-text">处境对主体的限制与主体在处境中的自我规定如何统一？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-44-ex3"><span class="ex-num">3</span><span class="ex-text">主体的有限性和脆弱性对实践方法提出了什么要求？</span></label>
+</div>
+<h4 id="sub-45"><span class="h-num">2.2</span>实践的客体</h4>
+<p>实践的客体是行动所指向的对象。它可以是自然物、工具、制度、他人，也可以是行动者自身。客体不是纯粹的材料；它有自身的结构、规律和抵抗。实践不能任意地塑造客体，它必须理解客体的性质，并按照这种性质选择手段。</p>
+<p>客体也具有独立性。自然物不因我们的意愿而改变；他人不因我们的目的而成为单纯的对象；制度不因我们的批判而立即消失。实践的失败，往往来自对客体独立性的忽视。承认客体的独立性，是实践谦虚的一部分；它使行动者不至于把自己的目的强加给世界。</p>
+<p>客体在实践过程中会被改变，也会改变行动者。劳动改变自然，也改变劳动者的身体和意识；教育改变学生，也改变教育者；政治行动改变制度，也改变行动者自身。主体与客体不是固定的两极；它们在实践中相互构成。实践方法因此不能只研究主体如何作用于客体，还要研究客体如何反作用于主体。</p>
+<p>客体也可以是主体。他人、群体和社会既是行动的对象，也是行动的主体。把他人当作客体来支配，会破坏实践中的承认关系；把他人当作主体来对待，要求行动者尊重他人的目的和自由。实践方法必须区分“对象化”与“物化”：对象化是行动的必要条件，物化则是把主体降为单纯工具的错误。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-45-ex1"><span class="ex-num">1</span><span class="ex-text">为什么说客体不是纯粹的材料？请结合自然物、他人和制度说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-45-ex2"><span class="ex-num">2</span><span class="ex-text">实践如何同时改变客体和主体？请举一个劳动或教育的例子。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-45-ex3"><span class="ex-num">3</span><span class="ex-text">“对象化”与“物化”有何区别？为什么实践不能把他人仅仅当作客体？</span></label>
+</div>
+<h4 id="sub-46"><span class="h-num">2.3</span>主体间性</h4>
+<p>实践总是在主体之间进行。合作、交换、承认、冲突和协商，都是主体间性的形式。一个行动如果只考虑自己的目的，而不考虑他人的目的，就很难在共同体中持续。主体间性要求行动者能够从他人的角度看问题，能够承认他人的理由，能够在冲突中寻求共同的原则。</p>
+<p>主体间性不是把一切主体都化约为相同的理性主体。不同的主体有不同的历史、利益和视角；他们之间的差异不能被完全消除。承认差异，不是放弃共同性，而是要求在差异中建立相互理解。实践方法要处理这种差异，而不是用一个普遍的主体概念掩盖它。</p>
+<p>主体间性也涉及权力。主体之间的关系并不平等；有些人掌握更多的资源、话语权和行动能力。权力可以塑造目的、限制选择、扭曲沟通。实践方法不能只谈论合作，还要分析权力如何影响主体间的关系，如何使某些主体被边缘化，如何使某些目的被当作普遍目的。</p>
+<p>主体间性的理想形式是相互承认。承认不是简单的同意，而是把他人当作能够提出理由、能够承担责任的主体。相互承认要求沟通的对称性、理由的公开性和责任的对等性。但承认不是一劳永逸的状态；它需要在实践中不断建立、维护和修复。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-46-ex1"><span class="ex-num">1</span><span class="ex-text">为什么实践中的主体间性不能被化约为相同的理性主体？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-46-ex2"><span class="ex-num">2</span><span class="ex-text">权力如何影响主体间的合作、沟通与承认？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-46-ex3"><span class="ex-num">3</span><span class="ex-text">相互承认需要哪些条件？它为何不是一劳永逸的状态？</span></label>
+</div>
+<h3 id="sec-16"><span class="h-num">3</span>实践的法则与自由</h3>
+<p>实践既受法则约束，又追求自由。法则使实践具有规范性和可协调性；自由使实践不沦为例行公事。两者之间的张力，是实践方法的核心问题：行动者如何在规则之中实现自己的目的，又如何通过实践改变规则本身。</p>
+<h4 id="sub-47"><span class="h-num">3.1</span>实践法则</h4>
+<p>实践法则是指导行动的规范。它可以是道德的、法律的、技术的或习俗的；它规定什么可以做、什么不可以做、在什么条件下做。实践法则与自然法则不同：自然法则描述事物如何运行，实践法则规定行动者应当如何行动。自然法则不能被违反，实践法则可以被违反，但违反会带来责任和后果。</p>
+<p>实践法则有不同的来源和类型。有些法则来自传统和习俗，有些来自制度和法律，有些来自理性和道德。不同来源的法则可能有不同的权威，也可能发生冲突。实践方法要说明：当法则冲突时，行动者如何权衡？当法则本身不正义时，行动者是否有权利反抗？这些问题不能只用“遵守规则”来回答。</p>
+<p>实践法则的适用需要判断。规则不能自动地告诉行动者在具体情境中该做什么；行动者需要理解规则的目的、适用范围和例外。一个规则的机械应用，可能产生荒谬的结果；一个规则的解释，可能被权力所利用。实践判断因此是法则与情境之间的中介。</p>
+<p>实践法则也需要批判。法则可能是维护权力的工具，可能是历史条件的产物，可能是以普遍性名义掩盖特殊利益。实践方法不能把既定的法则当作不可质疑的前提；它要追问法则的合法性、正当性和可修正性。但批判法则不等于取消一切法则；没有法则，实践就无法协调，行动者也无法承担责任。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-47-ex1"><span class="ex-num">1</span><span class="ex-text">实践法则与自然法则有何区别？请用“不能违反”与“可以违反”来说明。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-47-ex2"><span class="ex-num">2</span><span class="ex-text">当道德法则、法律法则与技术规则发生冲突时，实践者如何判断？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-47-ex3"><span class="ex-num">3</span><span class="ex-text">批判法则是否等于取消一切法则？为什么？</span></label>
+</div>
+<h4 id="sub-48"><span class="h-num">3.2</span>自由与必然</h4>
+<p>自由是实践的核心价值。自由不是为所欲为，而是按照自己能够认可的理由行动；不是脱离因果条件，而是在条件中自我规定。实践中的自由，表现为行动者能够选择目的、选择手段、选择是否服从某种法则，并能够为自己的选择负责。</p>
+<p>自由与必然并不是完全对立的。人的行动受到自然、历史、社会和身体的限制；行动者不能凭空创造世界。但必然并不等于完全的决定；行动者可以在多种可能中选择，可以通过认识条件来改变条件。实践方法要说明这种有限自由的现实性：自由不是没有限制，而是在限制中的可能性。</p>
+<p>自由还涉及内在自由与外在自由。内在自由是行动者不受欲望、恐惧和偏见的支配，能够按照理性行动；外在自由是行动者不受强制和压迫，能够按照自己的目的行动。两者相互关联：没有外在自由，内在自由难以实现；没有内在自由，外在自由也可能变成任意。实践方法要同时关注这两个方面。</p>
+<p>自由也需要制度条件。个人的自由不能只靠内心的意志；它需要法律、教育、经济和社会制度的支持。但制度也可能限制自由，甚至以自由的名义实施支配。实践方法要分析制度如何保障自由、如何限制自由，以及如何通过实践改变制度。自由因此不是一种抽象状态，而是一种需要不断争取和维护的关系。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-48-ex1"><span class="ex-num">1</span><span class="ex-text">自由是否意味着脱离因果条件？请说明“在条件中的自我规定”。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-48-ex2"><span class="ex-num">2</span><span class="ex-text">内在自由与外在自由有何区别？二者如何相互依赖？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-48-ex3"><span class="ex-num">3</span><span class="ex-text">制度既保障自由又可能支配自由。实践方法应如何分析这种双重性？</span></label>
+</div>
+<h4 id="sub-49"><span class="h-num">3.3</span>责任</h4>
+<p>责任是自由的结果。一个行动者如果能够选择，就应该为自己的选择负责；如果他能够预见后果，就应该为后果负责。责任使实践不仅是行动，也是一种承诺：行动者承认自己的行动属于自己，愿意接受他人的评判，愿意承担修正的义务。</p>
+<p>责任有不同的层面。道德责任关心行动的善恶，法律责任关心行动是否违反规则，政治责任关心行动对公共生活的影响，历史责任关心行动在更长时段中的后果。不同的责任要求不同的标准，也可能发生冲突。一个行动者可能对法律负责，却对道德不负责；可能对当下负责，却对历史不负责。</p>
+<p>责任也涉及知识和能力。一个人只能对自己能够理解、能够控制的事情负责；如果行动者缺乏知识、能力或选择空间，责任的程度就会降低。但无知和无力本身也可能是责任的对象：行动者是否有义务去了解、是否有义务去争取能力？责任不能简单地以“不知道”或“做不到”为借口。</p>
+<p>责任还涉及集体。行动往往不是个人单独完成的；它涉及组织、制度、分工和合作。集体责任不能简单地化约为个人责任，也不能成为个人逃避责任的借口。实践方法要说明：在集体行动中，责任如何分配，如何追究，如何通过制度使责任成为可能。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-49-ex1"><span class="ex-num">1</span><span class="ex-text">道德责任、法律责任、政治责任与历史责任有何不同？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-49-ex2"><span class="ex-num">2</span><span class="ex-text">无知或无力能否成为免除责任的理由？在什么情况下可以？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-49-ex3"><span class="ex-num">3</span><span class="ex-text">集体责任能否化约为个人责任？为什么？</span></label>
+</div>
+<h3 id="sec-17"><span class="h-num">4</span>实践的有效性与历史性</h3>
+<p>实践最终要接受效果的检验。一个目的能否实现，一个手段是否有效，一个制度是否合理，都需要在实践中得到验证。但效果本身是复杂的：它有短期和长期、预期和意外、局部和整体之分。实践方法要说明如何评价效果，如何通过实践检验理论，以及实践如何改变自身。</p>
+<h4 id="sub-50"><span class="h-num">4.1</span>实践的效果</h4>
+<p>实践的效果是行动所产生的后果。效果可以是直接的，也可以是间接的；可以是预期的，也可以是意外的；可以是对对象的改变，也可以是对行动者的改变。评价效果，不能只看一个指标，而要考察多个层面。</p>
+<p>效果与目的并不总是一致。一个行动可能实现了目的，却产生了不可接受的副作用；可能没有实现目的，却带来了意外的收获；可能在短期内有效，却在长期中造成更大的问题。实践方法要求把效果放回目的和手段的关系中考察，而不是把效果当作唯一的成功标准。</p>
+<p>效果的评价也涉及价值判断。什么样的效果算好？对谁好？在什么时间尺度上评价？这些问题没有中立的答案。实践方法不能只提供技术性的评估，还要说明评价所依据的价值和立场。效果不是纯粹的事实；它总是在某种目的和规范的框架中被评价。</p>
+<p>效果也需要反思。一个行动者在效果出现后，应当能够重新审视自己的目的和手段；他不能把失败归咎于偶然，也不能把成功归功于自己。实践的效果不仅检验行动，也检验行动者的自我理解。效果因此是实践学习的一部分。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-50-ex1"><span class="ex-num">1</span><span class="ex-text">为什么评价实践效果不能只看单一指标？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-50-ex2"><span class="ex-num">2</span><span class="ex-text">效果与目的不一致时，实践者应如何判断成功与失败？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-50-ex3"><span class="ex-num">3</span><span class="ex-text">效果评价包含价值判断。这是否意味着效果标准完全是主观的？</span></label>
+</div>
+<h4 id="sub-51"><span class="h-num">4.2</span>实践作为检验</h4>
+<p>实践是检验理论的标准之一。一个理论如果能够在实践中被应用，能够产生预期的效果，能够帮助行动者解决问题，它就获得了支持；如果它在实践中反复失败，它就需要被修改或放弃。实践检验使理论不至于停留在抽象的自洽之中。</p>
+<p>但实践检验不是简单的证实或证伪。理论指导实践，实践又改变理论所依赖的条件；观察和实验都带有理论的负荷。一个理论的成功，可能来自其他因素；一个理论的失败，也可能来自手段的不当。实践检验因此需要理想的条件、反复的试验和对背景知识的考察。</p>
+<p>实践检验也有其限度。有些理论涉及价值、意义和规范，不能只用效果来检验；有些实践涉及长期的历史过程，无法在短期内评价；有些行动涉及不可逆的后果，不能通过试验来验证。实践方法要区分不同类型的理论和实践，选择不同的检验方式。</p>
+<p>实践检验最终是自我修正的过程。理论在实践中暴露问题，实践在理论中获得方向；二者在互动中共同发展。实践检验不是为了证明某个理论绝对正确，而是为了保持理论的开放性和可修正性。一个经得起实践检验的理论，不是没有错误的，而是能够在错误中学习。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-51-ex1"><span class="ex-num">1</span><span class="ex-text">实践如何检验理论？为什么这种检验不是简单的证实或证伪？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-51-ex2"><span class="ex-num">2</span><span class="ex-text">一个理论在实践中失败，可能的原因有哪些？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-51-ex3"><span class="ex-num">3</span><span class="ex-text">哪些理论或实践不能只用效果来检验？请举例说明。</span></label>
+</div>
+<h4 id="sub-52"><span class="h-num">4.3</span>实践的自我更新</h4>
+<p>实践会改变实践者自身。行动者在实践中获得经验，形成习惯，改变对自己的理解；一个共同体在实践中形成制度、传统和记忆。实践因此不仅改变外部世界，也改变实践的条件和主体。实践的自我更新，是实践方法的历史维度。</p>
+<p>自我更新可能是有意识的，也可能是无意识的。有意识的更新通过反思、学习和制度设计来实现；无意识的更新通过习惯、竞争和偶然的适应来实现。实践方法希望把无意识的更新转化为有意识的反思，使行动者能够理解自己如何改变，以及这种改变是否值得。</p>
+<p>自我更新也可能导致固化。实践在成功后容易形成惯性，制度在稳定后容易排斥变化，行动者在习惯中容易失去批判。自我更新因此不是自动的进步；它需要在成功中保持警觉，在稳定中保留批判，在习惯中恢复反思。</p>
+<p>实践方法的最终任务，是把方法交给实践本身。一般哲学方法不是一套外在于实践的规则，而是实践自我理解的方式；它不是要代替行动，而是要使行动更清楚地知道自己的根据、界限和后果。理解、怀疑、批判、实践，四个环节在历史中相互转化；方法没有终点，它只在实践中不断重新开始。</p>
+<div class="exercises">
+<div class="exercise-title"><span>习题</span><span class="ex-count">3 题</span></div>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-52-ex1"><span class="ex-num">1</span><span class="ex-text">实践如何改变实践者自身？请区分有意识的更新与无意识的适应。</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-52-ex2"><span class="ex-num">2</span><span class="ex-text">实践成功后为何容易固化？如何在成功中保持反思？</span></label>
+<label class="exercise"><input type="checkbox" data-ex-id="sub-52-ex3"><span class="ex-num">3</span><span class="ex-text">一般哲学方法为何不是外在于实践的规则，而是实践自我理解的方式？</span></label>
+</div>
+</section>
+</article>
+<footer class="page-footer"><p>《一般哲学方法》完整版 · 18 节 · 53 个小节 · 159 道习题</p><p><a href="#top">回到顶部 ↑</a></p></footer>
+</main>
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const readBar = document.getElementById('readProgress');
+  const backTop = document.getElementById('backTop');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  const tocToggle = document.getElementById('tocToggle');
+  const search = document.getElementById('tocSearch');
+  const navLinks = Array.from(document.querySelectorAll('#toc a'));
+  const exBoxes = Array.from(document.querySelectorAll('input[data-ex-id]'));
+  const exText = document.getElementById('exProgressText');
+  const exBar = document.getElementById('exProgressBar');
+  const reset = document.getElementById('resetProgress');
+
+  function setTheme(dark) {
+    root.classList.toggle('dark', dark);
+    themeToggle.textContent = dark ? '☀️ 浅色模式' : '🌙 深色模式';
+  }
+  try {
+    const savedTheme = localStorage.getItem('gpm-theme');
+    if (savedTheme === 'dark') setTheme(true);
+  } catch (e) {}
+  themeToggle.addEventListener('click', function () {
+    const dark = !root.classList.contains('dark');
+    setTheme(dark);
+    try { localStorage.setItem('gpm-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  function updateReading() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    readBar.style.width = pct + '%';
+    backTop.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', updateReading, { passive: true });
+  updateReading();
+  backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+    tocToggle.setAttribute('aria-expanded', 'false');
+  }
+  tocToggle.setAttribute('aria-expanded', 'false');
+  tocToggle.addEventListener('click', function () {
+    const opening = !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', opening);
+    backdrop.classList.toggle('show', opening);
+    tocToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  });
+  backdrop.addEventListener('click', closeSidebar);
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.matchMedia('(max-width: 980px)').matches) closeSidebar();
+    });
+  });
+
+  search.addEventListener('input', function () {
+    const q = search.value.trim().toLowerCase();
+    navLinks.forEach(function (link) {
+      const title = (link.dataset.title || link.textContent || '').toLowerCase();
+      link.style.display = q === '' || title.indexOf(q) >= 0 ? '' : 'none';
+    });
+  });
+
+  const headings = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window && headings.length) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) { link.classList.remove('active'); });
+        const active = navLinks.find(function (link) {
+          return link.getAttribute('href') === '#' + entry.target.id;
+        });
+        if (active) active.classList.add('active');
+      });
+    }, { rootMargin: '-5% 0px -85% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+
+  function updateExercises() {
+    const checked = exBoxes.filter(function (box) { return box.checked; }).length;
+    exText.textContent = checked + ' / ' + exBoxes.length;
+    exBar.style.width = (exBoxes.length ? checked / exBoxes.length * 100 : 0) + '%';
+  }
+  try {
+    const raw = localStorage.getItem('gpm-exercises');
+    const saved = raw ? JSON.parse(raw) : [];
+    const set = new Set(saved);
+    exBoxes.forEach(function (box) {
+      if (set.has(box.dataset.exId)) box.checked = true;
+    });
+  } catch (e) {}
+  exBoxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      try {
+        localStorage.setItem(
+          'gpm-exercises',
+          JSON.stringify(exBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.exId; }))
+        );
+      } catch (e) {}
+      updateExercises();
+    });
+  });
+  reset.addEventListener('click', function () {
+    exBoxes.forEach(function (box) { box.checked = false; });
+    try { localStorage.removeItem('gpm-exercises'); } catch (e) {}
+    updateExercises();
+  });
+  updateExercises();
+})();
+</script>
+
+</body>
+</html>
